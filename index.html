@@ -1,30 +1,4074 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>POLO — Polo Studio & The Polobagg Collective</title>
-    <meta
-      name="description"
-      content="Polo Studio & The Polobagg Collective — Commercial e-commerce flagships and automated New Zealand retail intelligence built in Auckland."
-    />
-    <meta property="og:title" content="POLO — Polo Studio & The Polobagg Collective" />
-    <meta
-      property="og:description"
-      content="Commercial web flagships for New Zealand businesses and automated daily retail price trackers built in Auckland."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F3EFE7" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#F3EFE7] text-[#121210] antialiased selection:bg-[#D94B26] selection:text-[#F3EFE7]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLO — Polo Studio &amp; The Polobagg Collective</title>
+  <meta name="description" content="Polo Studio &amp; The Polobagg Collective — Commercial e-commerce flagships and automated New Zealand retail intelligence built in Auckland." />
+  <meta property="og:title" content="POLO — Polo Studio &amp; The Polobagg Collective" />
+  <meta property="og:description" content="Commercial web flagships for New Zealand trade and automated daily retail trackers built in Auckland." />
+  <meta property="og:image" content="assets/og-polo-share.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0E0E0D" />
+  <link rel="icon" type="image/jpeg" href="assets/polo-favicon.jpg" />
+  <link rel="apple-touch-icon" href="assets/polo-favicon.jpg" />
+  <link rel="preload" as="image" href="assets/hero-polo-showcase.jpg" />
+
+  <!-- Editorial Typography: Bricolage Grotesque + Fraunces Italic + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       0. DESIGN TOKENS — LOW-GLARE WARM OBSIDIAN & SMOKED BASALT DARK THEME
+       ========================================================================= */
+    :root {
+      /* Two calm, eye-friendly dark tones that breathe subtly across sections */
+      --bg-light: #131210;
+      --surface-light: #1B1A17;
+      --surface-light-elevated: #191815;
+      --text-on-light: #E5DFD3;
+      --muted-on-light: #9C9589;
+      --line-on-light: rgba(229, 223, 211, 0.11);
+
+      --bg-dark: #0B0B0A;
+      --surface-dark: #141311;
+      --surface-dark-elevated: #1C1B18;
+      --text-on-dark: #E5DFD3;
+      --muted-on-dark: #948D81;
+      --line-on-dark: rgba(229, 223, 211, 0.10);
+
+      --accent: #D95A36;
+      --accent-hover: #E56C49;
+      --sage: #4D9A7F;
+
+      /* Dynamic theme tokens transitioned smoothly on scroll */
+      --page-bg: var(--bg-light);
+      --page-fg: var(--text-on-light);
+      --page-muted: var(--muted-on-light);
+      --page-line: var(--line-on-light);
+
+      --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --font-italic: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --container: min(1360px, 100% - clamp(2rem, 6vw, 5rem));
+      --section-y: clamp(4.25rem, 8.5vw, 7.5rem);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --scroll-progress: 0.005;
+      --grain-url: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background-color: var(--page-bg);
+      color: var(--page-fg);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      scroll-behavior: auto;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--page-bg);
+      color: var(--page-fg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+      transition: background-color 0.6s var(--ease-out), color 0.6s var(--ease-out);
+    }
+
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+
+    img { display: block; max-width: 100%; }
+    button, a { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    a { text-decoration: none; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); }
+    p, ul, blockquote { margin: 0; }
+    ul { list-style: none; padding: 0; }
+
+    .container { width: var(--container); margin-inline: auto; }
+    .section-pad { padding-block: var(--section-y); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .italic-accent { font-family: var(--font-italic); font-style: italic; font-weight: 400; }
+
+    /* Palette-matched dark studio fallback surfaces */
+    .media-placeholder-light {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(217, 90, 54, 0.14), transparent 55%),
+        linear-gradient(145deg, #1A1916 0%, #12110F 52%, #171613 100%);
+    }
+    .media-placeholder-dark {
+      background:
+        radial-gradient(circle at 75% 24%, rgba(217, 90, 54, 0.16), transparent 55%),
+        linear-gradient(145deg, #171613 0%, #0E0E0C 55%, #141311 100%);
+    }
+    .img-missing { opacity: 0 !important; pointer-events: none; }
+
+    /* =========================================================================
+       15. ANIMATED FILM GRAIN OVERLAY & TOP TERRACOTTA SCROLL PROGRESS BAR
+       ========================================================================= */
+    .film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.042;
+      mix-blend-mode: overlay;
+      background-image: var(--grain-url);
+      background-repeat: repeat;
+      background-size: 256px 256px;
+      animation: grainShift 0.5s steps(4) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-2%, 1.5%, 0); }
+      50% { transform: translate3d(1.5%, -2%, 0); }
+      75% { transform: translate3d(-1%, -1.5%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 1200;
+      background: rgba(229, 223, 211, 0.08);
+      pointer-events: none;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-progress));
+      will-change: transform;
+    }
+
+    /* =========================================================================
+       1. INTRO PRELOADER (0-100 COUNTER + PROGRESS LINE + CLIP-PATH WIPE)
+       ========================================================================= */
+    .intro-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      clip-path: inset(0% 0% 0% 0%);
+      will-change: clip-path;
+    }
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-on-dark);
+    }
+    .loader-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.04em;
+      color: var(--text-on-dark);
+    }
+    .loader-center {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      max-width: 680px;
+    }
+    .loader-count {
+      font-family: var(--font-display);
+      font-size: clamp(4.25rem, 14vw, 10.5rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-on-dark);
+    }
+    .loader-bar-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(243, 239, 231, 0.14);
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .loader-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-on-dark);
+    }
+
+    /* =========================================================================
+       13. CUSTOM CURSOR (8PX DOT + LAGGING RING, OPTIONAL LABELS VIA CONFIG)
+       ========================================================================= */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1800;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .cursor-dot.is-visible,
+    .cursor-ring.is-visible {
+      visibility: visible;
+    }
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), margin 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+    }
+    .cursor-dot.is-hover {
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+    }
+    .cursor-dot.is-labeled {
+      opacity: 0 !important;
+    }
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      margin: -17px 0 0 -17px;
+      border-radius: 999px;
+      border: 1.25px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.28s var(--ease-out), height 0.28s var(--ease-out), margin 0.28s var(--ease-out), background-color 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+    }
+    .cursor-ring.is-hover {
+      width: 56px;
+      height: 56px;
+      margin: -28px 0 0 -28px;
+      background: rgba(217, 75, 38, 0.08);
+      border-color: var(--accent);
+    }
+    .cursor-ring.is-labeled {
+      width: 78px;
+      height: 78px;
+      margin: -39px 0 0 -39px;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .cursor-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #F3EFE7;
+      opacity: 0;
+      transition: opacity 0.2s var(--ease-out);
+    }
+    .cursor-ring.is-labeled .cursor-label { opacity: 1; }
+
+    @media (pointer: coarse), (max-width: 1023px) {
+      .cursor-dot, .cursor-ring, .hover-preview-floater { display: none !important; }
+    }
+
+    /* =========================================================================
+       NAVIGATION & ANIMATED SLIDE-OUT MOBILE SIDEBAR
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 2.5px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(19, 18, 16, 0.86);
+      color: var(--text-on-light);
+      border-bottom: 1px solid var(--line-on-light);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+    }
+    .site-header.is-dark {
+      background: rgba(11, 11, 10, 0.9);
+      color: var(--text-on-dark);
+      border-bottom-color: var(--line-on-dark);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-logo-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid rgba(229, 223, 211, 0.16);
+      flex-shrink: 0;
+    }
+    .site-header .brand-logo-light { display: none; }
+    .site-header .brand-logo-dark {
+      display: block;
+      border-color: rgba(229, 223, 211, 0.18);
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2.25rem;
+    }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      position: relative;
+      padding-block: 4px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-cta-desktop { display: none; }
+    @media (min-width: 900px) { .nav-cta-desktop { display: inline-flex; } }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      opacity: 0.88;
+      transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+    @media (min-width: 900px) { .menu-toggle { display: none; } }
+
+    /* Mobile Slide-Out Sidebar Drawer */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(17, 17, 15, 0.68);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .mobile-sidebar {
+      width: min(86vw, 390px);
+      height: 100%;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-left: 1px solid var(--line-on-dark);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      transform: translateX(100%);
+      will-change: transform;
+    }
+    .mobile-sidebar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line-on-dark);
+    }
+    .mobile-nav-list {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .mobile-nav-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line-on-dark);
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-on-dark);
+      text-align: left;
+      width: 100%;
+    }
+    .mobile-nav-item span.mono {
+      font-size: 0.75rem;
+      color: var(--muted-on-dark);
+    }
+    .mobile-nav-item:hover { color: var(--accent); }
+    .mobile-sidebar-footer {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line-on-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    /* =========================================================================
+       14. TACTILE EDITORIAL BUTTONS & HOVER TEXT-ROLL MICRO-INTERACTIONS
+       ========================================================================= */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      padding: 0.78rem 1.35rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+    }
+    .btn-dark {
+      background: #E5DFD3;
+      color: #11110F;
+      border: 1px solid #E5DFD3;
+    }
+    .btn-dark:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF6EE;
+    }
+    .btn-light {
+      background: #E5DFD3;
+      color: #11110F;
+      border: 1px solid #E5DFD3;
+    }
+    .btn-light:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FAF6EE;
+    }
+    .btn-outline-light {
+      background: transparent;
+      color: var(--text-on-light);
+      border: 1px solid rgba(229, 223, 211, 0.26);
+    }
+    .btn-outline-light:hover {
+      background: #E5DFD3;
+      color: #11110F;
+      border-color: #E5DFD3;
+    }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--text-on-dark);
+      border: 1px solid rgba(229, 223, 211, 0.26);
+    }
+    .btn-outline-dark:hover {
+      background: #E5DFD3;
+      color: #11110F;
+      border-color: #E5DFD3;
+    }
+
+    /* Slot-roll text hover on all nav links and buttons */
+    .roll-wrap {
+      position: relative;
+      display: inline-flex;
+      overflow: hidden;
+      line-height: 1.2;
+    }
+    .roll-main,
+    .roll-clone {
+      display: block;
+      transition: transform 0.38s var(--ease-out);
+    }
+    .roll-clone {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: 100%;
+    }
+    .btn:hover .roll-main, .btn:focus-visible .roll-main,
+    .nav-link:hover .roll-main, .nav-link:focus-visible .roll-main,
+    .editorial-link:hover .roll-main, .editorial-link:focus-visible .roll-main {
+      transform: translateY(-100%);
+    }
+    .btn:hover .roll-clone, .btn:focus-visible .roll-clone,
+    .nav-link:hover .roll-clone, .nav-link:focus-visible .roll-clone,
+    .editorial-link:hover .roll-clone, .editorial-link:focus-visible .roll-clone {
+      transform: translateY(-100%);
+    }
+
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-bottom: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .editorial-link:hover::after, .editorial-link:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Image hover scale + subtle SVG displacement filter trigger */
+    .hover-distort-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .hover-distort-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+      will-change: transform;
+    }
+    .hover-distort-frame:hover img {
+      transform: scale(1.045);
+    }
+    .hover-distort-frame.is-displaced img {
+      filter: url(#polo-displacement-filter);
+    }
+
+    /* =========================================================================
+       2. HERO SECTION (3 REGISTERED PLATES + SPLITTEXT + ROTATING SVG BADGE)
+       ========================================================================= */
+    .hero-section {
+      position: relative;
+      padding-top: calc(64px + clamp(2.25rem, 5vw, 4rem));
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      background: var(--bg-light);
+      color: var(--text-on-light);
+      overflow: hidden;
+    }
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-on-light);
+    }
+    .svg-divider {
+      width: 100%;
+      height: 2px;
+      display: block;
+      overflow: visible;
+    }
+    .hero-grid {
+      margin-top: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: end;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.55fr 1fr; gap: 3rem; }
+    }
+    .hero-headline {
+      font-size: clamp(2.5rem, 6.7vw, 6.1rem);
+      font-weight: 700;
+      line-height: 0.97;
+      letter-spacing: -0.04em;
+      color: var(--text-on-light);
+      text-wrap: balance;
+    }
+    .hero-headline .accent-word { color: var(--accent); }
+    .hero-copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .hero-subtext {
+      font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+      color: var(--muted-on-light);
+      max-width: 44ch;
+    }
+    .hero-subtext strong { color: var(--text-on-light); font-weight: 600; }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    /* 3-Layer Registered Hero Plate Container (2400x1600 -> 3:2) */
+    .hero-stage-wrap {
+      position: relative;
+      margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    }
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      max-height: 74vh;
+      overflow: hidden;
+      border-radius: 2px;
+      border: 1px solid var(--line-on-light);
+      clip-path: inset(0% 0% 0% 0%);
+      will-change: clip-path;
+    }
+    .hero-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+    .hero-layer svg.svg-art,
+    .hero-layer img.real-asset {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 54%;
+      transform: scale(1.06);
+    }
+    .hero-layer svg.svg-art {
+      display: block;
+      z-index: 1;
+    }
+    .hero-layer img.real-asset {
+      z-index: 2;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-out);
+    }
+    .hero-layer img.real-asset.is-loaded {
+      display: block;
+      opacity: 1;
+    }
+    .hero-layer-bg { z-index: 1; }
+    .hero-layer-mid { z-index: 2; }
+    .hero-layer-fg { z-index: 3; pointer-events: none; }
+    @media (max-width: 767px) { .hero-layer-fg { display: none; } }
+
+    .hero-stage-scrim {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 4;
+      padding: 1.4rem 1.5rem 1.15rem;
+      background: linear-gradient(to top, rgba(17, 17, 15, 0.82) 0%, rgba(17, 17, 15, 0.45) 55%, rgba(17, 17, 15, 0) 100%);
+      color: var(--text-on-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    /* 6. Rotating Circular-Text SVG Badge */
+    .circular-badge {
+      position: absolute;
+      right: clamp(0.75rem, 2.5vw, 1.75rem);
+      top: clamp(-2.75rem, -3.5vw, -2rem);
+      z-index: 10;
+      width: clamp(92px, 10vw, 126px);
+      height: clamp(92px, 10vw, 126px);
+      border-radius: 50%;
+      background: #1B1A17;
+      color: var(--text-on-dark);
+      border: 1px solid rgba(229, 223, 211, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .circular-badge svg.ring-text {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+    .circular-badge-center {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* =========================================================================
+       4. FLOATING CUTOUTS (8 STUDIO SVG OBJECTS WITH REAL-ASSET AUTO-SWAP)
+       ========================================================================= */
+    .cutout-prop {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      width: clamp(72px, 8.2vw, 136px);
+      aspect-ratio: 1 / 1;
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cutout-prop svg.cutout-svg,
+    .cutout-prop img.real-asset {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(17, 17, 15, 0.16));
+    }
+    .cutout-prop img.real-asset {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-out);
+      z-index: 2;
+    }
+    .cutout-prop img.real-asset.is-loaded {
+      display: block;
+      opacity: 1;
+    }
+    .cutout-prop.has-real-asset svg.cutout-svg { opacity: 0; }
+    @media (max-width: 1023px) {
+      .cutout-prop.hide-mobile { display: none; }
+      .cutout-prop { width: 60px; opacity: 0.72; }
+    }
+
+    /* =========================================================================
+       5. VELOCITY-REACTIVE MARQUEE RIBBONS
+       ========================================================================= */
+    .marquee-band {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(1rem, 2vw, 1.5rem);
+      border-block: 1px solid currentColor;
+      border-color: var(--line-on-light);
+      user-select: none;
+    }
+    .marquee-band.is-dark {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-color: var(--line-on-dark);
+    }
+    .marquee-band.is-light {
+      background: var(--bg-light);
+      color: var(--text-on-light);
+      border-color: var(--line-on-light);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      will-change: transform;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding-right: 1.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       3. SCROLL-SCRUBBED CANVAS FRAME SEQUENCE (PINNED HERO OBJECT)
+       ========================================================================= */
+    .sequence-section {
+      position: relative;
+      background: var(--bg-light);
+      color: var(--text-on-light);
+      overflow: hidden;
+    }
+    .sequence-pin {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: clamp(5rem, 8vw, 6.5rem);
+    }
+    .sequence-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .sequence-grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; }
+    }
+    .sequence-canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+      border: 1px solid var(--line-on-light);
+      background: var(--bg-dark);
+      overflow: hidden;
+      box-shadow: 0 26px 56px -24px rgba(0, 0, 0, 0.65);
+    }
+    .sequence-canvas-box canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .seq-slide {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      will-change: clip-path, opacity;
+    }
+    .seq-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: brightness(0.93) contrast(1.03);
+      will-change: transform;
+    }
+    .sequence-hud {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 4;
+      padding: 1.4rem 1.15rem 0.9rem;
+      background: linear-gradient(to top, rgba(11, 11, 10, 0.9) 0%, rgba(11, 11, 10, 0.45) 60%, rgba(11, 11, 10, 0) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #E5DFD3;
+      pointer-events: none;
+    }
+    .sequence-beats {
+      position: relative;
+      min-height: 290px;
+    }
+    .sequence-beat {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .sequence-beat h3 {
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text-on-light);
+    }
+    .sequence-beat p {
+      color: var(--muted-on-light);
+      font-size: 0.98rem;
+      max-width: 44ch;
+    }
+    @media (max-width: 1023px) {
+      .sequence-pin { min-height: auto; }
+      .sequence-beats { min-height: auto; display: flex; flex-direction: column; gap: 1.75rem; }
+      .sequence-beat { position: relative; opacity: 1 !important; transform: none !important; }
+    }
+
+    /* =========================================================================
+       7. PINNED PRACTICE SHOWCASE (CARBON DARK THEME — 3 CHAPTERS + PLATES)
+       ========================================================================= */
+    .practice-section {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      overflow: hidden;
+    }
+    .practice-pin {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: clamp(4.5rem, 7vw, 6rem);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4.6vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .practice-stage {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .practice-stage { grid-template-columns: 0.92fr 1.08fr; gap: 3.75rem; }
+    }
+    .practice-chapters-desktop {
+      position: relative;
+      min-height: 310px;
+    }
+    .practice-chapter {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.1rem;
+    }
+    .practice-chapter h3 {
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-on-dark);
+    }
+    .practice-chapter p { color: var(--muted-on-dark); font-size: 0.98rem; }
+    .spec-line {
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line-on-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-on-dark);
+    }
+    .practice-plates {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--line-on-dark);
+    }
+    .practice-plate {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      will-change: clip-path;
+    }
+    .practice-plate svg.svg-art,
+    .practice-plate img.real-asset {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .practice-plate img.real-asset {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-out);
+      z-index: 2;
+    }
+    .practice-plate img.real-asset.is-loaded {
+      display: block;
+      opacity: 1;
+    }
+    .plate-scrim {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 1.4rem 1.25rem 0.95rem;
+      background: linear-gradient(to top, rgba(17, 17, 15, 0.92) 0%, rgba(17, 17, 15, 0.52) 60%, rgba(17, 17, 15, 0) 100%);
+      color: var(--text-on-dark);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .practice-mobile-stack { display: none; }
+    @media (max-width: 1023px) {
+      .practice-pin { min-height: auto; }
+      .practice-stage { display: none; }
+      .practice-mobile-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        margin-top: 2rem;
+      }
+      .practice-mobile-card {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .practice-mobile-img {
+        position: relative;
+        aspect-ratio: 3 / 2;
+        border-radius: 2px;
+        overflow: hidden;
+        border: 1px solid var(--line-on-dark);
+      }
+      .practice-mobile-img svg.svg-art,
+      .practice-mobile-img img.real-asset {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .practice-mobile-img img.real-asset {
+        display: none;
+        opacity: 0;
+        z-index: 2;
+        transition: opacity 0.45s var(--ease-out);
+      }
+      .practice-mobile-img img.real-asset.is-loaded {
+        display: block;
+        opacity: 1;
+      }
+    }
+
+    /* =========================================================================
+       9. STICKY STACKING CARDS — POLO STUDIO COMMERCIAL FLAGSHIPS
+       ========================================================================= */
+    .studio-section {
+      position: relative;
+      background: var(--bg-light);
+      color: var(--text-on-light);
+    }
+    .stack-list {
+      margin-top: clamp(2.25rem, 4vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    @media (min-width: 1024px) {
+      .stack-list { gap: 3rem; }
+      .stack-card-wrap {
+        position: sticky;
+        top: 92px;
+        will-change: transform, opacity;
+      }
+    }
+    .stack-card {
+      background: var(--surface-light-elevated);
+      color: var(--text-on-light);
+      border: 1px solid var(--line-on-light);
+      border-radius: 2px;
+      padding: clamp(1.35rem, 3.2vw, 2.75rem);
+      box-shadow: 0 24px 64px -32px rgba(18, 18, 16, 0.16);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .stack-card { grid-template-columns: 0.92fr 1.08fr; gap: 3rem; }
+    }
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted-on-light);
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line-on-light);
+    }
+    .stack-card h3 {
+      margin-top: 1rem;
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .stack-card p.summary {
+      margin-top: 0.85rem;
+      color: var(--muted-on-light);
+      font-size: 0.95rem;
+    }
+    .metrics-trio {
+      margin-top: 1.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line-on-light);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .metrics-trio strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      color: var(--text-on-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .metrics-trio span {
+      font-size: 0.72rem;
+      color: var(--muted-on-light);
+    }
+    .card-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    /* Clean Editorial Studio Photography Frame (4:3, Low-Glare Dark Mode Finish) */
+    .browser-frame {
+      display: flex;
+      flex-direction: column;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 223, 211, 0.12);
+      background: #12110F;
+      box-shadow: 0 26px 56px -24px rgba(0, 0, 0, 0.65);
+    }
+    .browser-frame.is-dark-chrome {
+      border-color: rgba(229, 223, 211, 0.12);
+      box-shadow: 0 26px 56px -24px rgba(0, 0, 0, 0.72);
+    }
+    /* Hide synthetic browser dots/bar so only authentic studio photographs show */
+    .browser-bar {
+      display: none;
+    }
+    .browser-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--mock-bg, #141311);
+    }
+    .browser-viewport img.shot-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 2;
+      display: none;
+      opacity: 0;
+      filter: brightness(0.92) contrast(1.03);
+      transition: opacity 0.45s var(--ease-out), transform 0.8s var(--ease-out), filter 0.45s var(--ease-out);
+    }
+    .browser-viewport img.shot-img.is-loaded {
+      display: block;
+      opacity: 1;
+    }
+    .hover-distort-frame:hover .browser-viewport img.shot-img.is-loaded {
+      transform: scale(1.035);
+      filter: brightness(0.99) contrast(1.03);
+    }
+    /* Subtle dark studio caption bar for hover preview only */
+    .studio-preview-bar {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 0.7rem 0.85rem 0.55rem;
+      background: linear-gradient(to top, rgba(11, 11, 10, 0.9) 0%, rgba(11, 11, 10, 0.4) 65%, rgba(11, 11, 10, 0) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: #E5DFD3;
+    }
+    .shot-mock {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: clamp(0.85rem, 1.8vw, 1.35rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 88% 14%, var(--mock-accent, #D94B26), transparent 56%),
+        linear-gradient(155deg, var(--mock-bg, #191816) 0%, #11110F 100%);
+      color: #F3EFE7;
+    }
+    .shot-mock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .shot-mock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.5rem;
+      border-radius: 2px;
+      background: rgba(243, 239, 231, 0.1);
+      border: 1px solid rgba(243, 239, 231, 0.16);
+      color: #F3EFE7;
+    }
+    .shot-mock-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mock-accent, #D94B26);
+      flex-shrink: 0;
+    }
+    .shot-mock-wireframe {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-block: auto;
+      padding-block: 0.75rem;
+    }
+    .shot-mock-wireframe span {
+      display: block;
+      height: clamp(32px, 4.5vw, 54px);
+      border-radius: 3px;
+      background: rgba(243, 239, 231, 0.06);
+      border: 1px solid rgba(243, 239, 231, 0.11);
+      position: relative;
+      overflow: hidden;
+    }
+    .shot-mock-wireframe span::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 4px;
+      background: var(--mock-accent, #D94B26);
+      opacity: 0.8;
+    }
+    .shot-mock-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(243, 239, 231, 0.12);
+    }
+    .shot-mock-foot strong {
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #F3EFE7;
+    }
+    .shot-mock-foot small {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(243, 239, 231, 0.72);
+    }
+
+    .stack-media {
+      width: 100%;
+    }
+
+    /* =========================================================================
+       8. PINNED HORIZONTAL GALLERY (6 BROWSER-FRAMED LANDSCAPE SHOTS)
+       ========================================================================= */
+    .gallery-section {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      overflow: hidden;
+    }
+    .gallery-pin {
+      padding-block: clamp(4.25rem, 7vw, 6rem);
+    }
+    @media (min-width: 1024px) {
+      .gallery-pin {
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 4.5rem 2.5rem;
+      }
+    }
+    .gallery-viewport {
+      margin-top: 2rem;
+      overflow: hidden;
+    }
+    .gallery-track {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .gallery-track { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .gallery-track {
+        display: flex;
+        gap: 2rem;
+        width: max-content;
+        padding-inline: max(2.5rem, calc((100vw - 1360px) / 2));
+        will-change: transform;
+      }
+    }
+    .gallery-card {
+      width: 100%;
+      background: var(--surface-dark);
+      border: 1px solid var(--line-on-dark);
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    @media (min-width: 1024px) {
+      .gallery-card { width: clamp(380px, 34vw, 490px); }
+    }
+    .gallery-img-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-img-box .browser-frame {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .gallery-img-box .browser-viewport {
+      aspect-ratio: 4 / 3;
+    }
+    .gallery-img-box img.gallery-parallax-img {
+      width: 112%;
+      max-width: none;
+      margin-left: -6%;
+      will-change: transform;
+    }
+    .gallery-caption {
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-top: 1px solid var(--line-on-dark);
+    }
+    .gallery-caption h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-on-dark);
+    }
+    .gallery-caption span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted-on-dark);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       13. POLOBAGG COLLECTIVE INDEX WITH CURSOR-FOLLOWING HOVER PREVIEWS
+       ========================================================================= */
+    .lab-index-section {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-top: 1px solid var(--line-on-dark);
+    }
+    .lab-list {
+      margin-top: 2.25rem;
+      border-top: 1px solid var(--line-on-dark);
+    }
+    .lab-row {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr auto;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      padding: 1.35rem 0.75rem;
+      border-bottom: 1px solid var(--line-on-dark);
+      transition: background-color 0.28s var(--ease-out), padding-inline 0.28s var(--ease-out);
+      color: var(--text-on-dark);
+    }
+    .lab-row:hover {
+      background: rgba(243, 239, 231, 0.045);
+      padding-inline: 1.25rem;
+    }
+    .lab-row-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+    .lab-row-main h3 {
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .lab-row-main p {
+      margin-top: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--muted-on-dark);
+      max-width: 62ch;
+    }
+    .lab-row-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted-on-dark);
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .lab-row { grid-template-columns: 2rem 1fr; }
+      .lab-row-meta { grid-column: 2; text-align: left; }
+    }
+
+    /* Cursor-following floating studio print preview (desktop only) */
+    .hover-preview-floater {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 320px;
+      margin: -120px 0 0 -160px;
+      pointer-events: none;
+      z-index: 1150;
+      clip-path: inset(100% 0% 0% 0%);
+      opacity: 0;
+      will-change: transform, clip-path, opacity;
+    }
+    .hover-preview-floater .browser-viewport {
+      aspect-ratio: 4 / 3;
+    }
+
+    /* ?debug=1 Asset Diagnostic Corner Panel */
+    .polo-debug-panel {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 1950;
+      width: min(360px, calc(100vw - 2rem));
+      max-height: 55vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(17, 17, 15, 0.94);
+      color: #F3EFE7;
+      border: 1px solid rgba(243, 239, 231, 0.2);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .polo-debug-head {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid rgba(243, 239, 231, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .polo-debug-list {
+      overflow-y: auto;
+      padding: 0.45rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .polo-debug-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+      border-bottom: 1px dashed rgba(243, 239, 231, 0.08);
+      padding-bottom: 0.25rem;
+    }
+    .polo-debug-row span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #D6D3D1;
+    }
+    .polo-debug-badge {
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+      font-size: 0.6rem;
+      flex-shrink: 0;
+    }
+    .polo-debug-badge.ok { background: #2D7A62; color: #F3EFE7; }
+    .polo-debug-badge.fb { background: rgba(217, 75, 38, 0.28); color: #F7B7A3; }
+
+    /* =========================================================================
+       12. SCRUBBED MANIFESTO, ODOMETER ROLLING COUNTERS & QUIET ABOUT
+       ========================================================================= */
+    .manifesto-section {
+      position: relative;
+      background: var(--bg-light);
+      color: var(--text-on-light);
+      overflow: hidden;
+    }
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-on-light);
+      max-width: 24ch;
+    }
+    .odometer-grid {
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+      border-block: 1px solid var(--line-on-light);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .odometer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .odometer-cell {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line-on-light);
+    }
+    .odometer-cell:last-child { border-bottom: 0; }
+    @media (min-width: 768px) {
+      .odometer-cell {
+        padding: 2.25rem 2rem;
+        border-bottom: 0;
+        border-right: 1px solid var(--line-on-light);
+      }
+      .odometer-cell:first-child { padding-left: 0; }
+      .odometer-cell:last-child { border-right: 0; padding-right: 0; }
+    }
+    .odometer-value {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--text-on-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .odo-digit-window {
+      display: inline-block;
+      height: 1.05em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .odo-digit-strip {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+    .odo-digit-strip span {
+      display: block;
+      height: 1.05em;
+      line-height: 1.05em;
+    }
+    .odometer-label {
+      margin-top: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .odometer-sub {
+      margin-top: 0.25rem;
+      font-size: 0.86rem;
+      color: var(--muted-on-light);
+    }
+
+    .about-grid {
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    @media (min-width: 900px) {
+      .about-grid { grid-template-columns: 0.42fr 0.58fr; gap: 3rem; }
+    }
+
+    /* =========================================================================
+       FOOTER & CONTACT MODAL (polobaggyo@gmail.com)
+       ========================================================================= */
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding-top: clamp(4rem, 7vw, 6rem);
+      padding-bottom: 2.5rem;
+      border-top: 1px solid var(--line-on-dark);
+    }
+    .footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--line-on-dark);
+    }
+    .footer-links-grid {
+      padding-block: 2.75rem;
+      border-bottom: 1px solid var(--line-on-dark);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+    @media (min-width: 768px) {
+      .footer-links-grid { grid-template-columns: 1.1fr 0.9fr 1.1fr; }
+    }
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted-on-dark);
+      margin-bottom: 0.9rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.55rem; }
+    .footer-col-two { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1rem !important; }
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted-on-dark);
+    }
+
+    /* Contact Slide-Over Drawer */
+    .contact-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      background: rgba(17, 17, 15, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .contact-overlay.is-open { display: flex; }
+    .contact-drawer {
+      width: min(100vw, 540px);
+      height: 100%;
+      background: #141311;
+      color: var(--text-on-dark);
+      border-left: 1px solid var(--line-on-dark);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted-on-dark);
+      margin-bottom: 0.45rem;
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.68rem 0.85rem;
+      border-radius: 2px;
+      border: 1px solid rgba(229, 223, 211, 0.16);
+      background: #1B1A17;
+      color: var(--text-on-dark);
+      font-size: 0.9rem;
+    }
+    .field-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    /* =========================================================================
+       REDUCED MOTION ACCESSIBILITY
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      .film-grain { animation: none !important; }
+      .roll-main, .roll-clone, .editorial-link::after, .hover-distort-frame img { transition: none !important; }
+      .intro-loader { display: none !important; }
+      .cursor-dot, .cursor-ring, .hover-preview-floater { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden SVG Displacement Filter (Animation #14 — wired to ASSETS.textures.displacement) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="polo-displacement-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feImage id="displacement-feimage" href="assets/tex-cloud-displacement.png" result="dispMap" preserveAspectRatio="none" />
+        <feDisplacementMap id="displacement-femap" in="SourceGraphic" in2="dispMap" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 15. Animated Film Grain Overlay & Terracotta Scroll Progress Bar -->
+  <div class="film-grain" id="filmGrain" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+
+  <!-- 1. Intro Preloader (0-100 Counter + Progress Line + Clip-Path Wipe) -->
+  <div class="intro-loader" id="introLoader" aria-live="polite">
+    <div class="loader-top">
+      <span class="loader-brand" style="display:inline-flex;align-items:center;gap:0.55rem;">
+        <img class="brand-logo-img" src="assets/polo-favicon.jpg" alt="" width="24" height="24" style="width:24px;height:24px;border-color:rgba(243,239,231,0.2);" />
+        POLO
+      </span>
+      <span>AUCKLAND · NEW ZEALAND</span>
+    </div>
+    <div class="loader-center">
+      <div class="loader-count" id="loaderCount">00</div>
+      <div class="loader-bar-track"><div class="loader-bar-fill" id="loaderBar"></div></div>
+    </div>
+    <div class="loader-bottom">
+      <span>POLO STUDIO &amp; THE POLOBAGG COLLECTIVE</span>
+      <span id="loaderStatus">LOADING ASSETS</span>
+    </div>
+  </div>
+
+  <!-- 13. Custom Cursor (8px Dot + Lagging Ring; Labels disabled by default via CONFIG.cursorLabels) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- 13. Cursor-Following List Row Studio Edition Preview -->
+  <div class="hover-preview-floater" id="hoverPreview" aria-hidden="true">
+    <div class="browser-frame is-dark-chrome">
+      <div class="browser-viewport">
+        <div class="shot-mock" id="hoverPreviewMock" style="--mock-accent:#D95A36;--mock-bg:#141311;">
+          <div class="shot-mock-top">
+            <span class="shot-mock-badge"><i class="shot-mock-swatch"></i>Polobagg Live</span>
+          </div>
+          <div class="shot-mock-wireframe"><span></span><span></span><span></span></div>
+          <div class="shot-mock-foot">
+            <strong id="hoverPreviewTitle">Polobagg App</strong>
+            <small id="hoverPreviewSub">polobagg.xyz</small>
+          </div>
+        </div>
+        <img class="shot-img" id="hoverPreviewImg" alt="" />
+        <div class="studio-preview-bar">
+          <span id="hoverPreviewUrl">polobagg.xyz</span>
+          <span>STUDIO EDITION</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-mark" data-scroll-to="#hero">
+        <img class="brand-logo-img brand-logo-light" src="assets/polo-logo.jpg" alt="POLO logo" width="28" height="28" />
+        <img class="brand-logo-img brand-logo-dark" src="assets/polo-favicon.jpg" alt="POLO logo" width="28" height="28" />
+        <span>POLO</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#sequence" class="nav-link" data-scroll-to="#sequence">
+          <span class="roll-wrap"><span class="roll-main">Object</span><span class="roll-clone" aria-hidden="true">Object</span></span>
+        </a>
+        <a href="#practice" class="nav-link" data-scroll-to="#practice">
+          <span class="roll-wrap"><span class="roll-main">Practice</span><span class="roll-clone" aria-hidden="true">Practice</span></span>
+        </a>
+        <a href="#polo-studio" class="nav-link" data-scroll-to="#polo-studio">
+          <span class="roll-wrap"><span class="roll-main">Polo Studio</span><span class="roll-clone" aria-hidden="true">Polo Studio</span></span>
+        </a>
+        <a href="#polobagg-lab" class="nav-link" data-scroll-to="#polobagg-lab">
+          <span class="roll-wrap"><span class="roll-main">Polobagg</span><span class="roll-clone" aria-hidden="true">Polobagg</span></span>
+        </a>
+        <a href="#about" class="nav-link" data-scroll-to="#about">
+          <span class="roll-wrap"><span class="roll-main">About</span><span class="roll-clone" aria-hidden="true">About</span></span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-dark nav-cta-desktop magnetic-btn" id="navContactBtn">
+          <span class="roll-wrap"><span class="roll-main">Start a Project</span><span class="roll-clone" aria-hidden="true">Start a Project</span></span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="2" y1="6" x2="18" y2="6" />
+            <line x1="2" y1="14" x2="18" y2="14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Animated Slide-Out Mobile Sidebar -->
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+    <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Mobile navigation" data-lenis-prevent>
+      <div>
+        <div class="mobile-sidebar-top">
+          <span class="brand-mark">
+            <img class="brand-logo-img" src="assets/polo-favicon.jpg" alt="POLO logo" width="28" height="28" />
+            <span>POLO</span>
+          </span>
+          <button type="button" class="menu-toggle" id="menuCloseBtn" aria-label="Close menu" style="display:inline-flex;color:var(--text-on-dark);border-color:rgba(229,223,211,0.24);">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <line x1="3" y1="3" x2="15" y2="15" />
+              <line x1="15" y1="3" x2="3" y2="15" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mobile-nav-list">
+          <a href="#sequence" class="mobile-nav-item" data-mobile-link><span>Object Study</span><span class="mono">01</span></a>
+          <a href="#practice" class="mobile-nav-item" data-mobile-link><span>Practice</span><span class="mono">02</span></a>
+          <a href="#polo-studio" class="mobile-nav-item" data-mobile-link><span>Polo Studio</span><span class="mono">03</span></a>
+          <a href="#gallery" class="mobile-nav-item" data-mobile-link><span>Gallery</span><span class="mono">04</span></a>
+          <a href="#polobagg-lab" class="mobile-nav-item" data-mobile-link><span>Polobagg Lab</span><span class="mono">05</span></a>
+          <a href="#about" class="mobile-nav-item" data-mobile-link><span>About</span><span class="mono">06</span></a>
+        </nav>
+      </div>
+
+      <div class="mobile-sidebar-footer">
+        <button type="button" class="btn btn-light" id="mobileContactBtn" style="width:100%;">Start a Project ↗</button>
+        <a href="mailto:polobaggyo@gmail.com" class="mono" style="font-size:0.75rem;color:var(--muted-on-dark);">polobaggyo@gmail.com</a>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- =======================================================================
+         2. HERO SECTION (3 REGISTERED LAYERS + SPLITTEXT + ROTATING SVG BADGE)
+         ======================================================================= -->
+    <section class="hero-section" id="hero" data-theme="light">
+      <!-- Floating Cutout #1 (Terracotta Arch) & #2 (Travertine Cube) -->
+      <div class="cutout-prop hide-mobile" data-cutout="0" data-speed="0.85" style="top:13%;right:2.5%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="cArchMain" x1="35" y1="24" x2="165" y2="176" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EA6944"/><stop offset="55%" stop-color="#D94B26"/><stop offset="100%" stop-color="#9A2F13"/>
+            </linearGradient>
+            <linearGradient id="cArchInner" x1="70" y1="78" x2="130" y2="174" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7E240D"/><stop offset="100%" stop-color="#B53A19"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="104" cy="182" rx="54" ry="8" fill="rgba(17,17,15,0.16)"/>
+          <path d="M40 174V96C40 58 67 28 100 28C133 28 160 58 160 96V174H126V102C126 84 114 70 100 70C86 70 74 84 74 102V174H40Z" fill="url(#cArchMain)"/>
+          <path d="M74 174V102C74 84 86 70 100 70C106 70 112 73 116 78C101 79 90 92 90 108V174H74Z" fill="url(#cArchInner)" opacity="0.72"/>
+          <path d="M45 96C45 61 70 33 100 33C118 33 134 42 144 56" stroke="#F8A388" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.0" alt="" />
+      </div>
+      <div class="cutout-prop hide-mobile" data-cutout="1" data-speed="-0.35" style="bottom:8%;left:1.5%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="cCubeTop" x1="40" y1="36" x2="160" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBF9F5"/><stop offset="100%" stop-color="#E4DCCE"/>
+            </linearGradient>
+            <linearGradient id="cCubeLeft" x1="36" y1="74" x2="100" y2="172" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EAE3D6"/><stop offset="100%" stop-color="#D4C9B8"/>
+            </linearGradient>
+            <linearGradient id="cCubeRight" x1="100" y1="88" x2="164" y2="164" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C9BDA9"/><stop offset="100%" stop-color="#A89C89"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="102" cy="178" rx="58" ry="10" fill="rgba(17,17,15,0.14)"/>
+          <polygon points="100,32 164,68 100,104 36,68" fill="url(#cCubeTop)"/>
+          <polygon points="36,68 100,104 100,170 36,134" fill="url(#cCubeLeft)"/>
+          <polygon points="164,68 100,104 100,170 164,134" fill="url(#cCubeRight)"/>
+          <path d="M46 92L92 118M44 114L86 138M112 120L154 96M116 142L152 122" stroke="rgba(18,18,16,0.09)" stroke-width="2" stroke-linecap="round"/>
+          <polyline points="36,68 100,104 164,68" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" fill="none"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.1" alt="" />
+      </div>
+
+      <div class="container">
+        <div class="hero-kicker-row hero-fade">
+          <span class="scramble-label" data-scramble="POLO STUDIO · THE POLOBAGG COLLECTIVE">POLO STUDIO · THE POLOBAGG COLLECTIVE</span>
+          <span class="scramble-label" data-scramble="AUCKLAND, NEW ZEALAND — SELECTED WORKS">AUCKLAND, NEW ZEALAND — SELECTED WORKS</span>
+        </div>
+
+        <!-- 11. SVG Line-Draw Divider -->
+        <svg class="svg-divider draw-line" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="1" x2="1000" y2="1" stroke="rgba(229,223,211,0.16)" stroke-width="1.5" />
+        </svg>
+
+        <div class="hero-grid">
+          <h1 class="hero-headline" id="heroHeadline">
+            Digital flagships &amp; <span class="italic-accent accent-word">automated</span> retail intelligence.
+          </h1>
+
+          <div class="hero-copy-col">
+            <p class="hero-subtext hero-fade">
+              Commercial B2B &amp; e-commerce platforms engineered for New Zealand trade through <strong>Polo Studio</strong>, alongside automated daily deal scrapers inside <strong>The Polobagg Collective</strong>.
+            </p>
+            <div class="hero-cta-row hero-fade">
+              <a href="#polo-studio" class="btn btn-dark magnetic-btn" data-scroll-to="#polo-studio">
+                <span class="roll-wrap"><span class="roll-main">Explore Polo Studio</span><span class="roll-clone" aria-hidden="true">Explore Polo Studio</span></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="#polobagg-lab" class="btn btn-outline-light magnetic-btn" data-scroll-to="#polobagg-lab">
+                <span class="roll-wrap"><span class="roll-main">Polobagg Collective</span><span class="roll-clone" aria-hidden="true">Polobagg Collective</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registered 3-Plate Hero Stage + Rotating Circular SVG Badge -->
+        <div class="hero-stage-wrap">
+          <!-- 6. Rotating Circular-Text SVG Badge -->
+          <div class="circular-badge" id="circularBadge" aria-hidden="true">
+            <svg class="ring-text" id="circularBadgeRing" viewBox="0 0 120 120">
+              <defs>
+                <path id="poloCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="#F3EFE7" font-family="JetBrains Mono, monospace" font-size="8.2" letter-spacing="2.2">
+                <textPath href="#poloCirclePath">POLO STUDIO · AUCKLAND NZ · POLOBAGG · </textPath>
+              </text>
+            </svg>
+            <span class="circular-badge-center"></span>
+          </div>
+
+          <div class="hero-stage" id="heroStage">
+            <!-- Dark Editorial Studio Photograph + Subtle Parallax Atmosphere -->
+            <div class="hero-layer hero-layer-bg" data-speed="-0.15" data-depth="10">
+              <svg class="svg-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hBgWall" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E1C19"/><stop offset="52%" stop-color="#141311"/><stop offset="100%" stop-color="#0B0B0A"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1200" height="800" fill="url(#hBgWall)"/>
+              </svg>
+              <img class="real-asset is-loaded" src="assets/hero-polo-showcase.jpg" data-asset="hero.bg" alt="Polo Studio & Polobagg Collective multi-device showcase featuring KK Distributors, PAK'nSAVE Explorer, and Physio Log" fetchpriority="high" />
+            </div>
+
+            <div class="hero-layer hero-layer-fg" data-speed="0.35" data-depth="24">
+              <svg class="svg-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="fgWarmRay" x1="0" y1="0" x2="620" y2="560" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E5A26E" stop-opacity="0.11"/><stop offset="100%" stop-color="#0B0B0A" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,0 480,0 820,800 120,800" fill="url(#fgWarmRay)"/>
+              </svg>
+            </div>
+
+            <div class="hero-stage-scrim">
+              <span>03 Commercial Flagships · 07 Polobagg Live Products · 23,000+ Daily SKUs</span>
+              <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Velocity-Reactive Marquee Ribbon #1 (Direction: +1) -->
+    <div class="marquee-band is-dark" data-marquee data-direction="1" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Polo Studio <i class="marquee-dot"></i></span>
+        <span class="marquee-item">KK Distributors LTD <i class="marquee-dot"></i></span>
+        <span class="marquee-item">PoweRun New Zealand <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Apex Chemical Solutions <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Auckland Commerce <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Polo Studio <i class="marquee-dot"></i></span>
+        <span class="marquee-item">KK Distributors LTD <i class="marquee-dot"></i></span>
+        <span class="marquee-item">PoweRun New Zealand <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Apex Chemical Solutions <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Auckland Commerce <i class="marquee-dot"></i></span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         3. SCROLL-SCRUBBED CANVAS FRAME SEQUENCE (PINNED HERO OBJECT)
+         ======================================================================= -->
+    <section class="sequence-section" id="sequence" data-theme="light">
+      <!-- Floating Cutout #3 (Carbon Ring) & #4 (Paper Fold) -->
+      <div class="cutout-prop hide-mobile" data-cutout="2" data-speed="1.25" style="top:10%;left:1.5%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="cRingG" x1="28" y1="24" x2="172" y2="176" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#383631"/><stop offset="48%" stop-color="#141412"/><stop offset="100%" stop-color="#090908"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="180" rx="52" ry="8" fill="rgba(17,17,15,0.16)"/>
+          <circle cx="100" cy="96" r="60" stroke="url(#cRingG)" stroke-width="26"/>
+          <circle cx="100" cy="96" r="71" stroke="rgba(243,239,231,0.34)" stroke-width="1.4" stroke-dasharray="95 360" stroke-linecap="round"/>
+          <circle cx="100" cy="96" r="47" stroke="rgba(217,75,38,0.45)" stroke-width="1.5" stroke-dasharray="60 320" stroke-dashoffset="-140"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.2" alt="" />
+      </div>
+      <div class="cutout-prop hide-mobile" data-cutout="3" data-speed="0.65" style="bottom:10%;right:1.5%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="cPaperA" x1="30" y1="30" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E7DFD2"/>
+            </linearGradient>
+            <linearGradient id="cPaperB" x1="100" y1="40" x2="176" y2="164" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#DFD6C7"/><stop offset="100%" stop-color="#C8BEAD"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="102" cy="176" rx="58" ry="9" fill="rgba(17,17,15,0.12)"/>
+          <polygon points="34,54 114,34 94,158 24,132" fill="url(#cPaperA)" stroke="rgba(18,18,16,0.08)"/>
+          <polygon points="114,34 174,64 150,164 94,158" fill="url(#cPaperB)"/>
+          <polygon points="114,34 128,41 106,159 94,158" fill="#D94B26" opacity="0.72"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.3" alt="" />
+      </div>
+
+      <div class="sequence-pin" id="sequencePin">
+        <div class="container">
+          <div class="sequence-grid">
+            <div class="sequence-canvas-box">
+              <canvas id="sequenceCanvas" aria-hidden="true"></canvas>
+              <div class="seq-slide" data-seq-slide="0">
+                <img src="assets/seq-01-architecture.jpg" alt="01 Architecture — KK Distributors LTD and PoweRun New Zealand studio showcase" loading="eager" />
+              </div>
+              <div class="seq-slide" data-seq-slide="1">
+                <img src="assets/seq-02-automation.jpg" alt="02 Automation — PB Deals, PAK'nSAVE Explorer, and Woolies Deals studio showcase" loading="lazy" />
+              </div>
+              <div class="seq-slide" data-seq-slide="2">
+                <img src="assets/seq-03-precision.jpg" alt="03 Precision — Apex Chemical Solutions and Physio Log studio showcase" loading="lazy" />
+              </div>
+              <div class="sequence-hud">
+                <span id="sequenceTitleReadout">01 / ARCHITECTURE</span>
+                <span id="sequenceFrameReadout">KKDL · POWERUN NZ</span>
+              </div>
+            </div>
+
+            <div class="sequence-beats">
+              <div class="sequence-beat" data-beat="0">
+                <span class="kicker scramble-label" data-scramble="01 / ARCHITECTURE">01 / ARCHITECTURE</span>
+                <h3>Built from solid <span class="italic-accent">commercial</span> foundations.</h3>
+                <p>Every Polo Studio flagship begins with resilient B2B architecture—gated wholesale pricing, AS/NZS spec clarity, and instant trade onboarding engineered for Auckland operators.</p>
+              </div>
+              <div class="sequence-beat" data-beat="1">
+                <span class="kicker scramble-label" data-scramble="02 / AUTOMATION">02 / AUTOMATION</span>
+                <h3>Split open to expose <span class="italic-accent">real-time</span> retail signal.</h3>
+                <p>Beneath the calm editorial surface run midnight cron pipelines indexing 23,000+ New Zealand SKUs across PB Tech, PAK'nSAVE, Woolworths, Kmart, Briscoes, and JB Hi-Fi.</p>
+              </div>
+              <div class="sequence-beat" data-beat="2">
+                <span class="kicker scramble-label" data-scramble="03 / PRECISION">03 / PRECISION</span>
+                <h3>Sealed into one <span class="italic-accent">zero-bloat</span> delivery.</h3>
+                <p>Design direction, front-end motion choreography, and production deployment—crafted without agency layers so every millisecond and every pixel earns its place.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. PINNED PRACTICE SHOWCASE (DARK CARBON — 3 CHAPTERS + CLIP-PATH PLATES)
+         ======================================================================= -->
+    <section class="practice-section" id="practice" data-theme="dark">
+      <!-- Floating Cutout #5 (Terracotta Sphere) -->
+      <div class="cutout-prop hide-mobile" data-cutout="4" data-speed="-0.55" style="top:8%;right:2%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <radialGradient id="cSphereG" cx="34%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="#F69170"/><stop offset="48%" stop-color="#D94B26"/><stop offset="88%" stop-color="#87260D"/><stop offset="100%" stop-color="#581607"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="102" cy="176" rx="48" ry="8" fill="rgba(0,0,0,0.42)"/>
+          <circle cx="100" cy="96" r="64" fill="url(#cSphereG)"/>
+          <ellipse cx="78" cy="70" rx="18" ry="11" transform="rotate(-28 78 70)" fill="#FBF9F5" opacity="0.26"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.4" alt="" />
+      </div>
+
+      <div class="practice-pin" id="practicePin">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker scramble-label" data-scramble="02 · PRACTICE">02 · PRACTICE</span>
+              <h2 class="section-title split-heading">Two disciplines, one <span class="italic-accent">standard</span> of craft.</h2>
+            </div>
+            <div class="mono" id="practiceCounter" style="font-size:0.78rem;color:var(--muted-on-dark);">CHAPTER 01 / 03</div>
+          </div>
+
+          <svg class="svg-divider draw-line" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="1" x2="1000" y2="1" stroke="rgba(243,239,231,0.18)" stroke-width="1.5" />
+          </svg>
+
+          <!-- Desktop Pinned Split -->
+          <div class="practice-stage">
+            <div class="practice-chapters-desktop">
+              <div class="practice-chapter" data-chapter="0">
+                <span class="mono" style="font-size:0.75rem;color:var(--accent);">01 · Polo Studio</span>
+                <h3>Commercial B2B &amp; retail storefronts engineered for conversion.</h3>
+                <p>High-volume trade portals for Auckland wholesalers, electrical distributors, and automotive chemical suppliers with instant account onboarding and compliance clarity.</p>
+                <div class="spec-line"><span>Gated Wholesale Pricing</span><span>/</span><span>HSNO &amp; AS/NZS Flows</span><span>/</span><span>NZ Trade UX</span></div>
+              </div>
+              <div class="practice-chapter" data-chapter="1">
+                <span class="mono" style="font-size:0.75rem;color:var(--accent);">02 · The Polobagg Collective</span>
+                <h3>Automated midnight scrapers indexing 23,000+ live NZ SKUs.</h3>
+                <p>Daily scheduled crawlers slicing major New Zealand retail catalogues—stripping away 0% off noise, phone case clutter, and out-of-stock decoys.</p>
+                <div class="spec-line"><span>Daily Cron Pipelines</span><span>/</span><span>Up to 93% Verified Drops</span><span>/</span><span>polobagg.xyz</span></div>
+              </div>
+              <div class="practice-chapter" data-chapter="2">
+                <span class="mono" style="font-size:0.75rem;color:var(--accent);">03 · End-to-End Product Craft</span>
+                <h3>From art direction and motion systems to cross-device web apps.</h3>
+                <p>Whether shipping a wholesale distributor portal or Physio Log with 45 animated rehab movement guides, every layer is designed and built under one roof.</p>
+                <div class="spec-line"><span>Editorial UI Direction</span><span>/</span><span>Full-Stack Delivery</span><span>/</span><span>Auckland, NZ</span></div>
+              </div>
+            </div>
+
+            <div class="practice-plates media-placeholder-dark">
+              <div class="practice-plate" data-plate="0">
+                <svg class="svg-art" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="p1Bg" x1="0" y1="0" x2="900" y2="600" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#22201C"/><stop offset="100%" stop-color="#11110F"/>
+                    </linearGradient>
+                    <linearGradient id="p1Stone" x1="180" y1="150" x2="640" y2="480" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F3EFE7"/><stop offset="100%" stop-color="#C9BFAF"/>
+                    </linearGradient>
+                    <linearGradient id="p1Terra" x1="390" y1="120" x2="540" y2="380" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#EF724D"/><stop offset="100%" stop-color="#A12E12"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="900" height="600" fill="url(#p1Bg)"/>
+                  <circle cx="200" cy="120" r="320" fill="#F3EFE7" opacity="0.06"/>
+                  <!-- Architectural B2B trade blocks still life -->
+                  <rect x="0" y="420" width="900" height="180" fill="#181714"/>
+                  <line x1="0" y1="420" x2="900" y2="420" stroke="rgba(243,239,231,0.14)"/>
+                  <rect x="155" y="255" width="210" height="165" rx="3" fill="url(#p1Stone)"/>
+                  <rect x="190" y="285" width="140" height="6" fill="rgba(17,17,15,0.16)"/>
+                  <rect x="190" y="305" width="96" height="6" fill="rgba(17,17,15,0.12)"/>
+                  <rect x="385" y="138" width="152" height="282" rx="3" fill="url(#p1Terra)"/>
+                  <rect x="558" y="218" width="190" height="202" rx="3" fill="#2A2823" stroke="rgba(243,239,231,0.14)"/>
+                  <line x1="590" y1="264" x2="716" y2="264" stroke="#B89049" stroke-width="2.5"/>
+                  <line x1="590" y1="292" x2="684" y2="292" stroke="rgba(243,239,231,0.28)" stroke-width="2"/>
+                  <circle cx="461" cy="212" r="24" fill="#F3EFE7" opacity="0.9"/>
+                </svg>
+                <img class="real-asset is-loaded" src="assets/plate-01-studio.jpg" data-asset="plates.0" alt="Polo Studio — Apex Chemical Solutions and PoweRun NZ commercial B2B showcase" loading="lazy" />
+                <div class="plate-scrim">01 · Polo Studio — Commercial B2B Systems</div>
+              </div>
+              <div class="practice-plate" data-plate="1">
+                <svg class="svg-art" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="900" height="600" fill="#0E0E0C"/>
+                </svg>
+                <img class="real-asset is-loaded" src="assets/plate-02-collective.jpg" data-asset="plates.1" alt="The Polobagg Collective — Briscoes, Kmart, and JB Hi-Fi automated retail engines" loading="lazy" />
+                <div class="plate-scrim">02 · Polobagg Collective — Automated Retail Pipelines</div>
+              </div>
+              <div class="practice-plate" data-plate="2">
+                <svg class="svg-art" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="900" height="600" fill="#131210"/>
+                </svg>
+                <img class="real-asset is-loaded" src="assets/shots/shot-physio.jpg" data-asset="plates.2" alt="End-to-End Product Craft — Physio Log cross-device rehab web app" loading="lazy" />
+                <div class="plate-scrim">03 · End-to-End Craft — Physio Log &amp; Cross-Device Apps</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Simplified Stacked Chapters -->
+          <div class="practice-mobile-stack">
+            <article class="practice-mobile-card reveal-card">
+              <div class="practice-mobile-img media-placeholder-dark">
+                <img class="real-asset is-loaded" src="assets/plate-01-studio.jpg" data-asset="plates.0" alt="Polo Studio commercial e-commerce" loading="lazy" />
+                <div class="plate-scrim">01 · Polo Studio</div>
+              </div>
+              <h3>Commercial B2B &amp; retail storefronts engineered for conversion.</h3>
+              <p style="color:var(--muted-on-dark);font-size:0.92rem;">Gated wholesale pricing, HSNO/AS-NZS compliance flows, and instant trade onboarding for New Zealand businesses.</p>
+            </article>
+            <article class="practice-mobile-card reveal-card">
+              <div class="practice-mobile-img media-placeholder-dark">
+                <img class="real-asset is-loaded" src="assets/plate-02-collective.jpg" data-asset="plates.1" alt="Polobagg automated retail scrapers" loading="lazy" />
+                <div class="plate-scrim">02 · Polobagg Collective</div>
+              </div>
+              <h3>Automated midnight scrapers indexing 23,000+ live NZ SKUs.</h3>
+              <p style="color:var(--muted-on-dark);font-size:0.92rem;">Daily cron sweeps across PB Tech, PAK'nSAVE, Woolworths, Kmart, Briscoes, and JB Hi-Fi.</p>
+            </article>
+            <article class="practice-mobile-card reveal-card">
+              <div class="practice-mobile-img media-placeholder-dark">
+                <img class="real-asset is-loaded" src="assets/shots/shot-physio.jpg" data-asset="plates.2" alt="End-to-end digital product craft" loading="lazy" />
+                <div class="plate-scrim">03 · End-to-End Craft</div>
+              </div>
+              <h3>From art direction to cross-device production web apps.</h3>
+              <p style="color:var(--muted-on-dark);font-size:0.92rem;">Designed, engineered, and deployed in Auckland with tactile restraint and everyday speed.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. STICKY STACKING CARDS — POLO STUDIO COMMERCIAL FLAGSHIPS
+         ======================================================================= -->
+    <section class="studio-section section-pad" id="polo-studio" data-theme="light">
+      <!-- Floating Cutout #6 (Brass Caliper) -->
+      <div class="cutout-prop hide-mobile" data-cutout="5" data-speed="1.1" style="top:6%;right:2%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="cBrassG" x1="25" y1="45" x2="175" y2="155" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#EDD397"/><stop offset="50%" stop-color="#C1974D"/><stop offset="100%" stop-color="#7E5E24"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-18 100 100)">
+            <rect x="26" y="88" width="148" height="22" rx="3" fill="url(#cBrassG)"/>
+            <path d="M40 88V48H56L62 88H40ZM40 110V152H52L60 110H40Z" fill="url(#cBrassG)"/>
+            <path d="M116 88V58H132L128 88H116ZM116 110V146H126L134 110H116Z" fill="#9A7532"/>
+            <line x1="72" y1="92" x2="72" y2="100" stroke="#11110F" stroke-width="1.5" opacity="0.5"/>
+            <line x1="84" y1="92" x2="84" y2="104" stroke="#11110F" stroke-width="1.5" opacity="0.5"/>
+            <line x1="96" y1="92" x2="96" y2="100" stroke="#11110F" stroke-width="1.5" opacity="0.5"/>
+            <line x1="108" y1="92" x2="108" y2="104" stroke="#11110F" stroke-width="1.5" opacity="0.5"/>
+            <circle cx="124" cy="99" r="5" fill="#11110F"/>
+          </g>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.5" alt="" />
+      </div>
+
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker scramble-label" data-scramble="03 · POLO STUDIO">03 · POLO STUDIO</span>
+            <h2 class="section-title split-heading">Commercial flagships built for NZ <span class="italic-accent">trade</span>.</h2>
+          </div>
+          <p style="max-width:40ch;color:var(--muted-on-light);font-size:0.94rem;">
+            Three production B2B &amp; retail platforms engineered for Auckland wholesalers, electrical distributors, and automotive workshops.
+          </p>
+        </div>
+
+        <svg class="svg-divider draw-line" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="1" x2="1000" y2="1" stroke="rgba(229,223,211,0.16)" stroke-width="1.5" />
+        </svg>
+
+        <div class="stack-list">
+          <!-- Flagship 01: KK Distributors LTD -->
+          <div class="stack-card-wrap" style="z-index:1;">
+            <article class="stack-card reveal-card">
+              <div>
+                <div class="card-meta-row">
+                  <span style="color:var(--accent);font-weight:600;">FLAGSHIP 01 / 03</span>
+                  <span>ONEHUNGA, AUCKLAND · 2026</span>
+                </div>
+                <h3>KK Distributors LTD</h3>
+                <p class="summary">Wholesale snacks, drinks, and grocery B2B portal built for NZ dairies and service stations—featuring instant trade-account approval, gated wholesale pricing, and automated $300 + GST free freight logic.</p>
+                <div class="metrics-trio">
+                  <div><strong>$300 + GST</strong><span>Free Freight</span></div>
+                  <div><strong>8 Groups</strong><span>FMCG Catalogue</span></div>
+                  <div><strong>Instant</strong><span>Trade Approval</span></div>
+                </div>
+                <div class="card-actions">
+                  <a href="https://kkdl.co.nz" target="_blank" rel="noopener noreferrer" class="btn btn-dark magnetic-btn">
+                    <span class="roll-wrap"><span class="roll-main">Visit kkdl.co.nz</span><span class="roll-clone" aria-hidden="true">Visit kkdl.co.nz</span></span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="stack-media hover-distort-frame img-reveal-mask">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <div class="shot-mock" style="--mock-accent:#C83E2B;--mock-bg:#161922;">
+                      <div class="shot-mock-top"><span class="shot-mock-badge"><i class="shot-mock-swatch"></i>B2B Wholesale</span></div>
+                      <div class="shot-mock-foot"><strong>KK Distributors LTD</strong><small>Onehunga · Free Freight $300 + GST</small></div>
+                    </div>
+                    <img class="shot-img is-loaded" src="assets/shots/shot-kkdl.jpg" data-asset="gallery.0" alt="KK Distributors LTD studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Flagship 02: PoweRun New Zealand -->
+          <div class="stack-card-wrap" style="z-index:2;">
+            <article class="stack-card reveal-card">
+              <div>
+                <div class="card-meta-row">
+                  <span style="color:var(--accent);font-weight:600;">FLAGSHIP 02 / 03</span>
+                  <span>MT WELLINGTON, AUCKLAND · 2026</span>
+                </div>
+                <h3>PoweRun New Zealand</h3>
+                <p class="summary">Digital trade flagship for an electrical and industrial supplier operating since 2002. Organises 1,200+ AS/NZS compliant SKUs across 15 technical divisions with trade credit workflows and fast quoting.</p>
+                <div class="metrics-trio">
+                  <div><strong>1,200+</strong><span>AS/NZS SKUs</span></div>
+                  <div><strong>15 Groups</strong><span>Product Divisions</span></div>
+                  <div><strong>Since 2002</strong><span>NZ Heritage</span></div>
+                </div>
+                <div class="card-actions">
+                  <a href="https://powerun.co.nz" target="_blank" rel="noopener noreferrer" class="btn btn-dark magnetic-btn">
+                    <span class="roll-wrap"><span class="roll-main">Visit powerun.co.nz</span><span class="roll-clone" aria-hidden="true">Visit powerun.co.nz</span></span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="stack-media hover-distort-frame img-reveal-mask">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <div class="shot-mock" style="--mock-accent:#E09F3E;--mock-bg:#141A24;">
+                      <div class="shot-mock-top"><span class="shot-mock-badge"><i class="shot-mock-swatch"></i>Electrical Trade</span></div>
+                      <div class="shot-mock-foot"><strong>PoweRun New Zealand</strong><small>1,200+ AS/NZS SKUs · Est. 2002</small></div>
+                    </div>
+                    <img class="shot-img is-loaded" src="assets/shots/shot-powerun.jpg" data-asset="gallery.1" alt="PoweRun New Zealand studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Flagship 03: Apex Chemical Solutions -->
+          <div class="stack-card-wrap" style="z-index:3;">
+            <article class="stack-card reveal-card">
+              <div>
+                <div class="card-meta-row">
+                  <span style="color:var(--accent);font-weight:600;">FLAGSHIP 03 / 03</span>
+                  <span>NATIONWIDE NZ · 2026</span>
+                </div>
+                <h3>Apex Chemical Solutions</h3>
+                <p class="summary">NZ-owned automotive care and workshop chemical storefront engineered around HSNO hazardous-substance compliance (HSR002650), technical SDS handling guidance, and nationwide dispatch.</p>
+                <div class="metrics-trio">
+                  <div><strong>HSR002650</strong><span>HSNO Tracked</span></div>
+                  <div><strong>NZ-Wide</strong><span>Workshop Freight</span></div>
+                  <div><strong>Automotive</strong><span>Core Sector</span></div>
+                </div>
+                <div class="card-actions">
+                  <a href="https://apexchemsolutions.com" target="_blank" rel="noopener noreferrer" class="btn btn-dark magnetic-btn">
+                    <span class="roll-wrap"><span class="roll-main">Visit apexchemsolutions.com</span><span class="roll-clone" aria-hidden="true">Visit apexchemsolutions.com</span></span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="stack-media hover-distort-frame img-reveal-mask">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <div class="shot-mock" style="--mock-accent:#D95A36;--mock-bg:#141311;">
+                      <div class="shot-mock-top"><span class="shot-mock-badge"><i class="shot-mock-swatch"></i>HSNO HSR002650</span></div>
+                      <div class="shot-mock-foot"><strong>Apex Chemical Solutions</strong><small>Automotive &amp; Workshop Care NZ</small></div>
+                    </div>
+                    <img class="shot-img is-loaded" src="assets/shots/shot-apex.jpg" data-asset="gallery.2" alt="Apex Chemical Solutions studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Velocity-Reactive Marquee Ribbon #2 (Direction: -1) -->
+    <div class="marquee-band is-light" data-marquee data-direction="-1" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">The Polobagg Collective <i class="marquee-dot"></i></span>
+        <span class="marquee-item">PB Deals <i class="marquee-dot"></i></span>
+        <span class="marquee-item">PAK'nSAVE Explorer <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Woolies Deals <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Physio Log <i class="marquee-dot"></i></span>
+        <span class="marquee-item">The Polobagg Collective <i class="marquee-dot"></i></span>
+        <span class="marquee-item">PB Deals <i class="marquee-dot"></i></span>
+        <span class="marquee-item">PAK'nSAVE Explorer <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Woolies Deals <i class="marquee-dot"></i></span>
+        <span class="marquee-item">Physio Log <i class="marquee-dot"></i></span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         8. PINNED HORIZONTAL GALLERY (6 PLATES AT 4:5 WITH INNER PARALLAX)
+         ======================================================================= -->
+    <section class="gallery-section" id="gallery" data-theme="dark">
+      <div class="gallery-pin" id="galleryPin">
+        <div class="container">
+          <div class="section-head" style="padding-bottom:0;">
+            <div>
+              <span class="kicker scramble-label" data-scramble="04 · STUDIO ARCHIVE">04 · STUDIO ARCHIVE</span>
+              <h2 class="section-title split-heading">Selected frames across <span class="italic-accent">both</span> worlds.</h2>
+            </div>
+            <span class="mono" style="font-size:0.75rem;color:var(--muted-on-dark);">06 STUDIO EDITIONS · 4:3</span>
+          </div>
+        </div>
+
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="galleryTrack">
+            <article class="gallery-card" data-cursor="Drag">
+              <div class="gallery-img-box hover-distort-frame">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <img class="shot-img gallery-parallax-img is-loaded" src="assets/shots/shot-kkdl.jpg" data-asset="gallery.0" alt="KK Distributors LTD studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-caption"><h3>KK Distributors LTD</h3><span>Polo Studio · 01</span></div>
+            </article>
+
+            <article class="gallery-card" data-cursor="Drag">
+              <div class="gallery-img-box hover-distort-frame">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <img class="shot-img gallery-parallax-img is-loaded" src="assets/shots/shot-powerun.jpg" data-asset="gallery.1" alt="PoweRun New Zealand studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-caption"><h3>PoweRun NZ</h3><span>Polo Studio · 02</span></div>
+            </article>
+
+            <article class="gallery-card" data-cursor="Drag">
+              <div class="gallery-img-box hover-distort-frame">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <img class="shot-img gallery-parallax-img is-loaded" src="assets/shots/shot-apex.jpg" data-asset="gallery.2" alt="Apex Chemical Solutions studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-caption"><h3>Apex Chemical</h3><span>Polo Studio · 03</span></div>
+            </article>
+
+            <article class="gallery-card" data-cursor="Drag">
+              <div class="gallery-img-box hover-distort-frame">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <img class="shot-img gallery-parallax-img is-loaded" src="assets/shots/shot-pbdeals.jpg" data-asset="gallery.3" alt="PB Deals studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-caption"><h3>PB Deals</h3><span>Polobagg · 04</span></div>
+            </article>
+
+            <article class="gallery-card" data-cursor="Drag">
+              <div class="gallery-img-box hover-distort-frame">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <img class="shot-img gallery-parallax-img is-loaded" src="assets/shots/shot-paknsave.jpg" data-asset="gallery.4" alt="PAK'nSAVE Price Explorer studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-caption"><h3>PAK'nSAVE Explorer</h3><span>Polobagg · 05</span></div>
+            </article>
+
+            <article class="gallery-card" data-cursor="Drag">
+              <div class="gallery-img-box hover-distort-frame">
+                <div class="browser-frame is-dark-chrome">
+                  <div class="browser-viewport">
+                    <img class="shot-img gallery-parallax-img is-loaded" src="assets/shots/shot-physio.jpg" data-asset="gallery.5" alt="Physio Log studio showcase" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+              <div class="gallery-caption"><h3>Physio Log</h3><span>Polobagg · 06</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         13. POLOBAGG COLLECTIVE INTERACTIVE INDEX (CURSOR-FOLLOWING PREVIEWS)
+         ======================================================================= -->
+    <section class="lab-index-section section-pad" id="polobagg-lab" data-theme="dark">
+      <!-- Floating Cutout #7 (Basalt Prism) -->
+      <div class="cutout-prop hide-mobile" data-cutout="6" data-speed="0.45" style="top:12%;right:2%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="cPrismL" x1="36" y1="30" x2="104" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4A4741"/><stop offset="100%" stop-color="#1E1D1A"/>
+            </linearGradient>
+            <linearGradient id="cPrismR" x1="100" y1="30" x2="170" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22211D"/><stop offset="100%" stop-color="#0C0C0A"/>
+            </linearGradient>
+          </defs>
+          <polygon points="100,22 32,166 100,176" fill="url(#cPrismL)" stroke="rgba(229,223,211,0.14)"/>
+          <polygon points="100,22 168,160 100,176" fill="url(#cPrismR)" stroke="rgba(229,223,211,0.08)"/>
+          <line x1="100" y1="22" x2="100" y2="176" stroke="rgba(229,223,211,0.28)" stroke-width="1.2"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.6" alt="" />
+      </div>
+
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker scramble-label" data-scramble="05 · THE POLOBAGG COLLECTIVE">05 · THE POLOBAGG COLLECTIVE</span>
+            <h2 class="section-title split-heading">Seven live utilities on <span class="italic-accent">polobagg.xyz</span>.</h2>
+          </div>
+          <p style="max-width:42ch;color:var(--muted-on-dark);font-size:0.94rem;">
+            Hover any project on desktop to preview its studio edition, or click directly to open the live app.
+          </p>
+        </div>
+
+        <div class="lab-list">
+          <a href="https://pbscraper.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="gallery.3" data-preview-url="pbscraper.polobagg.xyz" data-preview-title="PB Deals" data-preview-sub="Up to 92% Off · Tech Specials" data-preview-accent="#3B82F6" data-preview-bg="#111827" data-cursor="Open">
+            <span class="lab-row-num">01</span>
+            <div class="lab-row-main">
+              <h3>PB Deals</h3>
+              <p>Indexes PB Tech NZ specials incl. GST, hidden promo codes, and toggles 889+ phone cases &amp; cables out of the feed.</p>
+            </div>
+            <span class="lab-row-meta">Up to 92% Off ↗</span>
+          </a>
+
+          <a href="https://pns.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="gallery.4" data-preview-url="pns.polobagg.xyz" data-preview-title="PAK'nSAVE Explorer" data-preview-sub="7,797 Products · 12 Departments" data-preview-accent="#EAB308" data-preview-bg="#191710" data-cursor="Open">
+            <span class="lab-row-num">02</span>
+            <div class="lab-row-main">
+              <h3>PAK'nSAVE Price Explorer</h3>
+              <p>Store-level grocery price explorer across 12 departments with Specials Only and low-data text mode.</p>
+            </div>
+            <span class="lab-row-meta">7,797 SKUs ↗</span>
+          </a>
+
+          <a href="https://woolies.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="hovers.3" data-preview-url="woolies.polobagg.xyz" data-preview-title="Woolies Deals" data-preview-sub="6,769 Deals · Everyday Rewards" data-preview-accent="#22C55E" data-preview-bg="#101B14" data-cursor="Open">
+            <span class="lab-row-num">03</span>
+            <div class="lab-row-main">
+              <h3>Woolies Premium Deals</h3>
+              <p>Supermarket catalogue scraper indexing Everyday Rewards &amp; Save $ flairs with minimum discount thresholds.</p>
+            </div>
+            <span class="lab-row-meta">6,769 Deals ↗</span>
+          </a>
+
+          <a href="https://kmart.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="hovers.0" data-preview-url="kmart.polobagg.xyz" data-preview-title="Kmart Filterer" data-preview-sub="4,872 Items · Up to 93% Off" data-preview-accent="#E11D48" data-preview-bg="#1D1215" data-cursor="Open">
+            <span class="lab-row-num">04</span>
+            <div class="lab-row-main">
+              <h3>Kmart Deals Filterer</h3>
+              <p>High-speed catalogue slicer featuring Hide 0% Off and Hide OOS (Out of Stock) toggles up to 93% off.</p>
+            </div>
+            <span class="lab-row-meta">4,872 Items ↗</span>
+          </a>
+
+          <a href="https://briscoes.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="hovers.1" data-preview-url="briscoes.polobagg.xyz" data-preview-title="Briscoes Finder" data-preview-sub="2,334 Markdowns · Up to 85% Off" data-preview-accent="#D94B26" data-preview-bg="#1B1613" data-cursor="Open">
+            <span class="lab-row-num">05</span>
+            <div class="lab-row-main">
+              <h3>Briscoes Deal Finder</h3>
+              <p>Morning price-drop engine across 8 homeware &amp; bedding sections exposing genuine markdowns up to 85% off.</p>
+            </div>
+            <span class="lab-row-meta">2,334 Drops ↗</span>
+          </a>
+
+          <a href="https://jbscraper.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="hovers.2" data-preview-url="jbscraper.polobagg.xyz" data-preview-title="JB Hi-Fi Filterer" data-preview-sub="366 Clearance Drops · Daily" data-preview-accent="#FACC15" data-preview-bg="#18170F" data-cursor="Open">
+            <span class="lab-row-num">06</span>
+            <div class="lab-row-main">
+              <h3>JB Hi-Fi Deals Filterer</h3>
+              <p>Automated daily scraper uncovering drops across PS5, Nintendo Switch, laptops, audio, and vinyl.</p>
+            </div>
+            <span class="lab-row-meta">366 Drops ↗</span>
+          </a>
+
+          <a href="https://physio.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="lab-row reveal-card" data-preview="gallery.5" data-preview-url="physio.polobagg.xyz" data-preview-title="Physio Log" data-preview-sub="45 Animated Rehab Guides" data-preview-accent="#52B788" data-preview-bg="#121A16" data-cursor="Open">
+            <span class="lab-row-num">07</span>
+            <div class="lab-row-main">
+              <h3>Physio Log</h3>
+              <p>Personal daily rehab &amp; movement web app with 45 animated guides and structured physiotherapist reports.</p>
+            </div>
+            <span class="lab-row-meta">45 Guides ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         12. SCRUBBED MANIFESTO + ODOMETER ROLLING COUNTERS + QUIET ABOUT
+         ======================================================================= -->
+    <section class="manifesto-section section-pad" id="about" data-theme="light">
+      <!-- Floating Cutout #8 (Ceramic Disc) -->
+      <div class="cutout-prop hide-mobile" data-cutout="7" data-speed="1.35" style="bottom:12%;right:2%;" aria-hidden="true">
+        <svg class="cutout-svg" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <radialGradient id="cDiscG" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#FBF9F5"/><stop offset="68%" stop-color="#DDD4C5"/><stop offset="100%" stop-color="#B9AE9C"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="102" cy="176" rx="54" ry="8" fill="rgba(17,17,15,0.14)"/>
+          <circle cx="100" cy="98" r="64" fill="url(#cDiscG)" stroke="rgba(18,18,16,0.12)" stroke-width="1.2"/>
+          <circle cx="100" cy="98" r="46" stroke="rgba(18,18,16,0.14)" stroke-width="1.4" fill="none"/>
+          <circle cx="100" cy="98" r="26" stroke="rgba(217,75,38,0.42)" stroke-width="2" fill="none"/>
+          <circle cx="100" cy="98" r="8" fill="#11110F"/>
+        </svg>
+        <img class="real-asset" data-asset="cutouts.7" alt="" />
+      </div>
+
+      <div class="container">
+        <span class="kicker scramble-label" data-scramble="06 · ETHOS &amp; ABOUT">06 · ETHOS &amp; ABOUT</span>
+
+        <blockquote class="manifesto-quote" id="manifestoQuote">
+          Whether it is a B2B wholesale portal moving pallets in Auckland or a midnight scraper indexing twenty-three thousand retail deals, every line of code under Polo is built for speed, clarity, and utility.
+        </blockquote>
+
+        <!-- 12. Odometer Rolling Counters -->
+        <div class="odometer-grid">
+          <div class="odometer-cell">
+            <div class="odometer-value" data-odometer="03">03</div>
+            <div class="odometer-label">Commercial Flagships</div>
+            <p class="odometer-sub">Production B2B &amp; retail storefronts engineered in NZ</p>
+          </div>
+          <div class="odometer-cell">
+            <div class="odometer-value" data-odometer="07">07</div>
+            <div class="odometer-label">Polobagg Live Utilities</div>
+            <p class="odometer-sub">Daily automated deal engines &amp; cross-device rehab tool</p>
+          </div>
+          <div class="odometer-cell">
+            <div class="odometer-value" data-odometer="23,000+">23,000+</div>
+            <div class="odometer-label">Daily NZ SKUs Indexed</div>
+            <p class="odometer-sub">Parsed automatically across 6 major New Zealand retailers</p>
+          </div>
+        </div>
+
+        <!-- Quiet About Note (Brand-first, small understated founder credit) -->
+        <div class="about-grid reveal-card">
+          <div>
+            <h3 style="font-size:1.5rem;letter-spacing:-0.02em;">About Polo</h3>
+            <p class="mono" style="margin-top:0.35rem;font-size:0.74rem;color:var(--muted-on-light);">Independent studio &amp; product lab</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.9rem;color:var(--muted-on-light);font-size:0.96rem;">
+            <p><strong style="color:var(--text-on-light);">Polo Studio</strong> partners directly with New Zealand wholesalers, industrial suppliers, and commercial brands to build fast, conversion-focused web platforms. Alongside client builds, <strong style="color:var(--text-on-light);">The Polobagg Collective</strong> ships public automated retail trackers and personal software tools.</p>
+            <p class="mono" style="font-size:0.74rem;color:var(--muted-on-light);">Founded &amp; engineered in Auckland, NZ by Harmanpreet Singh · Inquiries: <a href="mailto:polobaggyo@gmail.com" style="color:var(--text-on-light);text-decoration:underline;">polobaggyo@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER (ALL INQUIRIES TO polobaggyo@gmail.com)
+       ========================================================================= -->
+  <footer class="site-footer" data-theme="dark">
+    <div class="container">
+      <div class="footer-cta">
+        <div>
+          <span class="kicker scramble-label" data-scramble="POLO STUDIO · NEW ZEALAND COMMISSIONS">POLO STUDIO · NEW ZEALAND COMMISSIONS</span>
+          <h2 class="section-title split-heading" style="color:var(--text-on-dark);">
+            Ready to build your next <span class="italic-accent">flagship</span>?
+          </h2>
+          <a href="mailto:polobaggyo@gmail.com" class="editorial-link" style="margin-top:1rem;color:var(--muted-on-dark);">
+            <span class="roll-wrap"><span class="roll-main">polobaggyo@gmail.com</span><span class="roll-clone" aria-hidden="true">polobaggyo@gmail.com</span></span>
+            <!-- 11. SVG Draw Arrow -->
+            <svg class="draw-line" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 13 L13 3 M6 3 H13 V10" />
+            </svg>
+          </a>
+        </div>
+
+        <button type="button" class="btn btn-light magnetic-btn" id="footerContactBtn">
+          <span class="roll-wrap"><span class="roll-main">Start a Project</span><span class="roll-clone" aria-hidden="true">Start a Project</span></span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <span class="brand-mark" style="margin-bottom:0.75rem;">
+            <img class="brand-logo-img" src="assets/polo-favicon.jpg" alt="POLO logo" width="28" height="28" style="border-color:rgba(243,239,231,0.18);" />
+            <span>POLO</span>
+          </span>
+          <p style="font-size:0.88rem;color:var(--muted-on-dark);max-width:34ch;">Commercial e-commerce flagships under Polo Studio and automated NZ retail intelligence at The Polobagg Collective.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">POLO STUDIO</div>
+          <ul>
+            <li><a href="https://kkdl.co.nz" target="_blank" rel="noopener noreferrer" class="editorial-link">KK Distributors LTD ↗</a></li>
+            <li><a href="https://powerun.co.nz" target="_blank" rel="noopener noreferrer" class="editorial-link">PoweRun New Zealand ↗</a></li>
+            <li><a href="https://apexchemsolutions.com" target="_blank" rel="noopener noreferrer" class="editorial-link">Apex Chemical Solutions ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">THE POLOBAGG COLLECTIVE</div>
+          <ul class="footer-col-two">
+            <li><a href="https://pbscraper.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">PB Deals ↗</a></li>
+            <li><a href="https://pns.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">PAK'nSAVE ↗</a></li>
+            <li><a href="https://woolies.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">Woolies ↗</a></li>
+            <li><a href="https://kmart.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">Kmart ↗</a></li>
+            <li><a href="https://briscoes.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">Briscoes ↗</a></li>
+            <li><a href="https://jbscraper.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">JB Hi-Fi ↗</a></li>
+            <li><a href="https://physio.polobagg.xyz" target="_blank" rel="noopener noreferrer" class="editorial-link">Physio Log ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Polo Studio · The Polobagg Collective. <span style="opacity:0.62;">Built by Harmanpreet Singh in Auckland, NZ.</span></span>
+        <a href="mailto:polobaggyo@gmail.com" style="color:var(--text-on-dark);">polobaggyo@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Drawer Modal (Routes to polobaggyo@gmail.com) -->
+  <div class="contact-overlay" id="contactOverlay" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="contact-drawer" data-lenis-prevent>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:1.25rem;border-bottom:1px solid var(--line-on-light);">
+          <div>
+            <span class="kicker" style="margin-bottom:0.3rem;">POLO STUDIO · AUCKLAND, NZ</span>
+            <h2 id="contactTitle" style="font-size:1.85rem;letter-spacing:-0.025em;">Start a Project</h2>
+          </div>
+          <button type="button" id="contactCloseBtn" aria-label="Close inquiry drawer" style="width:44px;height:44px;border:1px solid var(--line-on-light);border-radius:2px;">✕</button>
+        </div>
+
+        <form id="contactForm" style="margin-top:1.5rem;display:flex;flex-direction:column;gap:1.1rem;">
+          <div>
+            <label class="field-label" for="cName">YOUR NAME</label>
+            <input class="field-input" id="cName" required placeholder="Alex Taylor" />
+          </div>
+          <div>
+            <label class="field-label" for="cEmail">EMAIL</label>
+            <input class="field-input" id="cEmail" type="email" required placeholder="alex@company.co.nz" />
+          </div>
+          <div>
+            <label class="field-label" for="cScope">PROJECT FOCUS</label>
+            <select class="field-input" id="cScope">
+              <option>B2B Wholesale Portal</option>
+              <option>Commercial E-Commerce Storefront</option>
+              <option>Automated Data / Retail Scraper</option>
+              <option>Custom Web Application</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="cBrief">PROJECT OVERVIEW</label>
+            <textarea class="field-input" id="cBrief" rows="4" required placeholder="Tell us about your platform goals and timeline..." style="resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark" style="width:100%;">Send Inquiry to polobaggyo@gmail.com ↗</button>
+          <p id="contactNotice" class="mono" style="font-size:0.74rem;color:var(--sage);display:none;"></p>
+        </form>
+      </div>
+
+      <div style="padding-top:1.25rem;border-top:1px solid var(--line-on-light);display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.74rem;color:var(--muted-on-light);">
+        <a href="mailto:polobaggyo@gmail.com" style="color:var(--text-on-light);">polobaggyo@gmail.com</a>
+        <button type="button" id="copyEmailBtn" style="color:var(--accent);font-weight:600;">Copy Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pinned CDN Stack: GSAP 3.13.0 (Core + ScrollTrigger + SplitText + DrawSVG) & Lenis 1.3.4 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         CONFIG & ASSET CONTRACT — Relative paths for GitHub Pages / Subfolders
+         ======================================================================= */
+      const CONFIG = {
+        cursorLabels: false, // Default: 8px dot + lagging ring only (no labels)
+      };
+
+      const ASSETS = {
+        brand: {
+          logo: 'assets/polo-logo.jpg',
+          favicon: 'assets/polo-favicon.jpg',
+        },
+        hero: {
+          bg: 'assets/hero-polo-showcase.jpg',
+          mid: 'assets/hero-mid.png',
+          fg: 'assets/hero-fg.png',
+        },
+        sequenceSlides: [
+          'assets/seq-01-architecture.jpg',
+          'assets/seq-02-automation.jpg',
+          'assets/seq-03-precision.jpg',
+        ],
+        sequence: {
+          folder: 'assets/seq/',
+          prefix: 'frame_',
+          ext: '.webp',
+          pad: 4,
+          frameCount: 120,
+          mobileStep: 4, // 30 frames on mobile for fast memory & bandwidth
+        },
+        cutouts: [
+          'assets/cutout-terracotta-arch.png',
+          'assets/cutout-travertine-cube.png',
+          'assets/cutout-carbon-ring.png',
+          'assets/cutout-paper-fold.png',
+          'assets/cutout-terracotta-sphere.png',
+          'assets/cutout-brass-caliper.png',
+          'assets/cutout-basalt-prism.png',
+          'assets/cutout-ceramic-disc.png',
+        ],
+        plates: [
+          'assets/plate-01-studio.jpg',
+          'assets/plate-02-collective.jpg',
+          'assets/shots/shot-physio.jpg',
+        ],
+        // 6 gallery studio-style website photographs (4:3)
+        gallery: [
+          'assets/shots/shot-kkdl.jpg',
+          'assets/shots/shot-powerun.jpg',
+          'assets/shots/shot-apex.jpg',
+          'assets/shots/shot-pbdeals.jpg',
+          'assets/shots/shot-paknsave.jpg',
+          'assets/shots/shot-physio.jpg',
+        ],
+        // 4 additional hover-preview studio-style website photographs (4:3)
+        hovers: [
+          'assets/shots/shot-kmart.jpg',
+          'assets/shots/shot-briscoes.jpg',
+          'assets/shots/shot-jbhifi.jpg',
+          'assets/shots/shot-woolies.jpg',
+        ],
+        textures: {
+          grain: 'assets/tex-paper-grain.png',
+          displacement: 'assets/tex-cloud-displacement.png',
+        },
+        og: 'assets/og-polo-share.png',
+      };
+
+      const CONTACT_EMAIL = 'polobaggyo@gmail.com';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+      const isDebugMode = new URLSearchParams(window.location.search).get('debug') === '1';
+
+      // Helper: resolve dot-path like "gallery.0" or "hero.mid" from ASSETS
+      function resolveAsset(path) {
+        return path.split('.').reduce((acc, key) => (acc ? acc[key] : undefined), ASSETS);
+      }
+
+      // ?debug=1 Asset Diagnostic Tracker
+      const assetStatus = new Map();
+      let debugPanelList = null;
+      let debugPanelSummary = null;
+
+      function initDebugPanel() {
+        if (!isDebugMode) return;
+        const panel = document.createElement('aside');
+        panel.className = 'polo-debug-panel';
+        panel.id = 'poloDebugPanel';
+        panel.setAttribute('data-lenis-prevent', '');
+        panel.innerHTML = `
+          <div class="polo-debug-head">
+            <strong id="poloDebugSummary">ASSETS: CHECKING...</strong>
+            <button type="button" id="poloDebugClose" style="color:#F3EFE7;opacity:0.75;">✕</button>
+          </div>
+          <div class="polo-debug-list" id="poloDebugList"></div>
+        `;
+        document.body.appendChild(panel);
+        debugPanelList = panel.querySelector('#poloDebugList');
+        debugPanelSummary = panel.querySelector('#poloDebugSummary');
+        panel.querySelector('#poloDebugClose').addEventListener('click', () => panel.remove());
+      }
+
+      function renderDebugPanel() {
+        if (!isDebugMode || !debugPanelList) return;
+        const entries = Array.from(assetStatus.values());
+        const okCount = entries.filter((e) => e.status === 'LOADED').length;
+        debugPanelSummary.textContent = `ASSETS: ${okCount}/${entries.length} LOADED`;
+        debugPanelList.innerHTML = entries.map((e) => `
+          <div class="polo-debug-row">
+            <span title="${e.path}">${e.key} → ${e.path}</span>
+            <span class="polo-debug-badge ${e.status === 'LOADED' ? 'ok' : 'fb'}">${e.status}</span>
+          </div>
+        `).join('');
+      }
+
+      function recordAssetStatus(key, path, loaded) {
+        assetStatus.set(key, { key, path, status: loaded ? 'LOADED' : 'FALLBACK' });
+        if (isDebugMode) renderDebugPanel();
+      }
+
+      initDebugPanel();
+
+      // Preload & swap real images over inline SVG / browser mock fallbacks (never invisible by default)
+      const assetProbeCache = new Map();
+      function probeAsset(key, src) {
+        if (assetProbeCache.has(src)) return assetProbeCache.get(src);
+        const promise = new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => {
+            const ok = im.naturalWidth > 0;
+            recordAssetStatus(key, src, ok);
+            resolve(ok);
+          };
+          im.onerror = () => {
+            recordAssetStatus(key, src, false);
+            resolve(false);
+          };
+          im.src = src;
+        });
+        assetProbeCache.set(src, promise);
+        return promise;
+      }
+
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const key = img.dataset.asset;
+        const src = resolveAsset(key);
+        if (!src) return;
+        probeAsset(key, src).then((ok) => {
+          if (!ok) return;
+          img.src = src;
+          img.classList.add('is-loaded');
+          const cutout = img.closest('.cutout-prop');
+          if (cutout) cutout.classList.add('has-real-asset');
+        });
+      });
+
+      // Probe additional assets (brand, hovers, textures) so ?debug=1 reports every entry cleanly
+      let displacementReady = false;
+      probeAsset('brand.logo', ASSETS.brand.logo);
+      probeAsset('brand.favicon', ASSETS.brand.favicon);
+      ASSETS.hovers.forEach((src, i) => probeAsset(`hovers.${i}`, src));
+      probeAsset('textures.grain', ASSETS.textures.grain).then((ok) => {
+        if (ok) document.documentElement.style.setProperty('--grain-url', `url("${ASSETS.textures.grain}")`);
+      });
+      probeAsset('textures.displacement', ASSETS.textures.displacement).then((ok) => {
+        if (!ok) return;
+        displacementReady = true;
+        const feImg = document.getElementById('displacement-feimage');
+        if (feImg) feImg.setAttribute('href', ASSETS.textures.displacement);
+      });
+
+      if (isDebugMode) {
+        Promise.all(Array.from(assetProbeCache.values())).then(() => {
+          console.groupCollapsed('[POLO ?debug=1] Asset Load Report');
+          console.table(Array.from(assetStatus.values()));
+          console.groupEnd();
+        });
+      }
+
+      // Register GSAP plugins defensively
+      const plugins = [window.ScrollTrigger, window.SplitText, window.DrawSVGPlugin].filter(Boolean);
+      gsap.registerPlugin(...plugins);
+
+      /* =======================================================================
+         MANDATORY LENIS + GSAP TICKER WIRING (Native scroll on touch devices)
+         ======================================================================= */
+      let lenis = null;
+      let scrollVelocity = 0;
+      let onScrollCursorCheck = null;
+
+      if (!prefersReducedMotion && window.Lenis) {
+        lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          smoothWheel: true,
+          syncTouch: false, // native touch scrolling on phones
+        });
+
+        lenis.on('scroll', (e) => {
+          ScrollTrigger.update();
+          scrollVelocity = e.velocity || 0;
+          const p = typeof e.progress === 'number' ? Math.max(0.005, e.progress) : 0.005;
+          document.documentElement.style.setProperty('--scroll-progress', p.toFixed(4));
+          if (onScrollCursorCheck) onScrollCursorCheck();
+        });
+
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        window.addEventListener('scroll', () => {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const p = Math.max(0.005, Math.min(1, window.scrollY / max));
+          document.documentElement.style.setProperty('--scroll-progress', p.toFixed(4));
+          if (onScrollCursorCheck) onScrollCursorCheck();
+        }, { passive: true });
+      }
+
+      // Smooth anchor links via Lenis
+      function scrollToTarget(selector) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        if (lenis) lenis.scrollTo(el, { offset: selector === '#hero' ? 0 : -12, duration: 1.2 });
+        else el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-scroll-to]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollToTarget(el.dataset.scrollTo);
+        });
+      });
+
+      /* =======================================================================
+         MOBILE SLIDE-OUT SIDEBAR & CONTACT DRAWER (LOCKS BODY + LENIS)
+         ======================================================================= */
+      const mobileOverlay = document.getElementById('mobileOverlay');
+      const mobileSidebar = document.getElementById('mobileSidebar');
+      const menuOpenBtn = document.getElementById('menuOpenBtn');
+      const menuCloseBtn = document.getElementById('menuCloseBtn');
+      const contactOverlay = document.getElementById('contactOverlay');
+      let mobileOpen = false;
+      let contactOpen = false;
+
+      function syncScrollLock() {
+        const locked = mobileOpen || contactOpen;
+        document.body.style.overflow = locked ? 'hidden' : '';
+        if (lenis) locked ? lenis.stop() : lenis.start();
+      }
+
+      function setMobileMenu(open) {
+        mobileOpen = open;
+        menuOpenBtn.setAttribute('aria-expanded', String(open));
+        mobileOverlay.setAttribute('aria-hidden', String(!open));
+        syncScrollLock();
+
+        const items = mobileSidebar.querySelectorAll('.mobile-nav-item');
+        if (open) {
+          gsap.set(mobileOverlay, { pointerEvents: 'auto' });
+          gsap.to(mobileOverlay, { opacity: 1, duration: 0.45, ease: 'power3.out' });
+          gsap.to(mobileSidebar, { x: 0, xPercent: 0, duration: 0.8, ease: 'expo.out' });
+          gsap.fromTo(items, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, delay: 0.12, ease: 'power4.out' });
+        } else {
+          gsap.set(mobileOverlay, { pointerEvents: 'none' });
+          gsap.to(mobileSidebar, { xPercent: 100, duration: 0.55, ease: 'power3.out' });
+          gsap.to(mobileOverlay, { opacity: 0, duration: 0.45, ease: 'power3.out' });
+        }
+      }
+
+      menuOpenBtn.addEventListener('click', () => setMobileMenu(true));
+      menuCloseBtn.addEventListener('click', () => setMobileMenu(false));
+      mobileOverlay.addEventListener('click', (e) => { if (e.target === mobileOverlay) setMobileMenu(false); });
+      document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const href = link.getAttribute('href');
+          setMobileMenu(false);
+          setTimeout(() => scrollToTarget(href), 140);
+        });
+      });
+
+      function setContactModal(open) {
+        contactOpen = open;
+        contactOverlay.classList.toggle('is-open', open);
+        syncScrollLock();
+      }
+      ['navContactBtn', 'footerContactBtn', 'mobileContactBtn'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => {
+          if (mobileOpen) setMobileMenu(false);
+          setContactModal(true);
+        });
+      });
+      document.getElementById('contactCloseBtn').addEventListener('click', () => setContactModal(false));
+      contactOverlay.addEventListener('click', (e) => { if (e.target === contactOverlay) setContactModal(false); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (mobileOpen) setMobileMenu(false);
+          if (contactOpen) setContactModal(false);
+        }
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const scope = document.getElementById('cScope').value;
+        const brief = document.getElementById('cBrief').value.trim();
+        const notice = document.getElementById('contactNotice');
+        const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Polo Studio Inquiry — ${scope} (${name})`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nScope: ${scope}\n\n${brief}`)}`;
+        notice.style.display = 'block';
+        notice.textContent = `Brief prepared for ${CONTACT_EMAIL}. Opening email client...`;
+        window.location.href = mailto;
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', async (e) => {
+        try {
+          await navigator.clipboard.writeText(CONTACT_EMAIL);
+          e.target.textContent = 'Copied ✓';
+          setTimeout(() => (e.target.textContent = 'Copy Email'), 2000);
+        } catch { /* clipboard unavailable */ }
+      });
+
+      /* =======================================================================
+         3. SCROLL-SCRUBBED CANVAS FRAME SEQUENCE (WITH PROCEDURAL FALLBACK)
+         ======================================================================= */
+      const seqCanvas = document.getElementById('sequenceCanvas');
+      const seqCtx = seqCanvas.getContext('2d');
+      const seqReadout = document.getElementById('sequenceFrameReadout');
+      const seqMobile = window.innerWidth < 768;
+      const seqStep = seqMobile ? ASSETS.sequence.mobileStep : 1;
+      const seqIndices = [];
+      for (let i = 1; i <= ASSETS.sequence.frameCount; i += seqStep) seqIndices.push(i);
+      const seqFrames = new Array(seqIndices.length).fill(null);
+      let seqHasRealFrames = false;
+      let seqCurrentProgress = 0;
+      let seqVisible = true;
+
+      function frameUrl(num) {
+        return `${ASSETS.sequence.folder}${ASSETS.sequence.prefix}${String(num).padStart(ASSETS.sequence.pad, '0')}${ASSETS.sequence.ext}`;
+      }
+
+      // Rich procedural Polo Kinetic Vessel fallback (low-glare dark obsidian studio)
+      function drawProceduralVessel(ctx, w, h, p) {
+        // Warm smoked-obsidian studio sweep background
+        const bgGrad = ctx.createRadialGradient(w * 0.28, h * 0.22, w * 0.05, w * 0.52, h * 0.56, w * 0.85);
+        bgGrad.addColorStop(0, '#22201C');
+        bgGrad.addColorStop(0.55, '#141311');
+        bgGrad.addColorStop(1, '#0B0B0A');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.51;
+        const unit = Math.min(w, h) * 0.27;
+        const split = Math.sin(p * Math.PI); // 0 -> 1 -> 0
+        const yaw = p * Math.PI * 1.35;
+
+        // Subtle dark basalt studio plinth plane & horizon hairline
+        const plinthY = cy + unit * 0.8;
+        const plinthGrad = ctx.createLinearGradient(0, plinthY, 0, h);
+        plinthGrad.addColorStop(0, 'rgba(34, 32, 28, 0.92)');
+        plinthGrad.addColorStop(1, 'rgba(12, 12, 11, 0.95)');
+        ctx.fillStyle = plinthGrad;
+        ctx.fillRect(0, plinthY, w, h - plinthY);
+        ctx.strokeStyle = 'rgba(229, 223, 211, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, plinthY);
+        ctx.lineTo(w, plinthY);
+        ctx.stroke();
+
+        // Multi-pass soft studio shadow + warm terracotta bounce
+        ctx.save();
+        const ambShadow = ctx.createRadialGradient(cx, cy + unit * 1.18, unit * 0.1, cx, cy + unit * 1.18, unit * 1.35);
+        ambShadow.addColorStop(0, `rgba(0, 0, 0, ${(0.55 - split * 0.12).toFixed(3)})`);
+        ambShadow.addColorStop(0.55, `rgba(217, 90, 54, ${(0.12 + split * 0.08).toFixed(3)})`);
+        ambShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = ambShadow;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + unit * 1.18, unit * (1.28 - split * 0.12), unit * 0.22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Back half of dual counter-rotating calibration orbit rings
+        const ringAlpha = 0.34 + split * 0.52;
+        const drawOrbitRing = (rx, ry, tilt, color, dashed, phase) => {
+          ctx.save();
+          ctx.translate(cx, cy - split * unit * 0.04);
+          ctx.rotate(tilt);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          if (dashed) ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          // Orbiting precision brass / terracotta marker node
+          const nx = Math.cos(phase) * rx;
+          const ny = Math.sin(phase) * ry;
+          ctx.fillStyle = dashed ? '#C69D53' : '#D95A36';
+          ctx.beginPath();
+          ctx.arc(nx, ny, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+
+        drawOrbitRing(unit * (1.12 + split * 0.34), unit * (0.32 + split * 0.12), -0.18 + Math.sin(yaw) * 0.16, `rgba(198, 157, 83, ${ringAlpha.toFixed(2)})`, false, yaw * 1.2);
+        drawOrbitRing(unit * (0.94 + split * 0.28), unit * (0.26 + split * 0.1), 0.24 - Math.sin(yaw) * 0.14, `rgba(229, 223, 211, ${(ringAlpha * 0.45).toFixed(2)})`, true, -yaw * 1.5 + 1.2);
+
+        const drumW = unit * 1.16;
+        const rx = drumW / 2;
+        const ry = unit * 0.135;
+
+        // Lower carbon basalt drum with curved base & rim specular
+        const baseY = cy + unit * 0.34 + split * unit * 0.34;
+        const baseGrad = ctx.createLinearGradient(cx - rx, baseY, cx + rx, baseY);
+        baseGrad.addColorStop(0, '#2C2B27');
+        baseGrad.addColorStop(0.35, '#171715');
+        baseGrad.addColorStop(1, '#0B0B0A');
+        ctx.fillStyle = baseGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - rx, baseY - unit * 0.26);
+        ctx.lineTo(cx - rx, baseY + unit * 0.28);
+        ctx.ellipse(cx, baseY + unit * 0.28, rx, ry, 0, Math.PI, 0, true);
+        ctx.lineTo(cx + rx, baseY - unit * 0.26);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#2B2A26';
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY - unit * 0.26, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#151513';
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY - unit * 0.26, rx * 0.88, ry * 0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Inner kiln-fired terracotta core with architectural fluting
+        const coreY = cy - split * unit * 0.03;
+        const coreH = unit * (0.28 + split * 0.4);
+        const coreW = drumW * 0.86;
+        const crx = coreW / 2;
+        const cry = unit * 0.115;
+        const coreGrad = ctx.createLinearGradient(cx - crx, coreY, cx + crx, coreY);
+        coreGrad.addColorStop(0, '#F17854');
+        coreGrad.addColorStop(0.45, '#D94B26');
+        coreGrad.addColorStop(1, '#8D290F');
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - crx, coreY - coreH / 2);
+        ctx.lineTo(cx - crx, coreY + coreH / 2);
+        ctx.ellipse(cx, coreY + coreH / 2, crx, cry, 0, Math.PI, 0, true);
+        ctx.lineTo(cx + crx, coreY - coreH / 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle terracotta fluting ribs rotating with yaw
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 232, 220, 0.2)';
+        ctx.lineWidth = 1.2;
+        for (let i = -3; i <= 3; i++) {
+          const offset = Math.sin((i * 0.38) + yaw * 0.5) * (crx * 0.86);
+          ctx.beginPath();
+          ctx.moveTo(cx + offset, coreY - coreH / 2 + 4);
+          ctx.lineTo(cx + offset, coreY + coreH / 2 - 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#EE6E49';
+        ctx.beginPath();
+        ctx.ellipse(cx, coreY - coreH / 2, crx, cry, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Brushed brass floating collar
+        ctx.strokeStyle = '#C69D53';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(cx, coreY - coreH / 2 - split * unit * 0.12 - 5, rx * 0.94, ry * 0.86, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Upper honed travertine architectural crown
+        const topY = cy - unit * 0.38 - split * unit * 0.42;
+        const topGrad = ctx.createLinearGradient(cx - rx, topY, cx + rx, topY);
+        topGrad.addColorStop(0, '#CFC6B6');
+        topGrad.addColorStop(0.55, '#A99F8E');
+        topGrad.addColorStop(1, '#787064');
+        ctx.fillStyle = topGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - rx, topY - unit * 0.2);
+        ctx.lineTo(cx - rx, topY + unit * 0.22);
+        ctx.ellipse(cx, topY + unit * 0.22, rx, ry, 0, Math.PI, 0, true);
+        ctx.lineTo(cx + rx, topY - unit * 0.2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#C9C0B0';
+        ctx.beginPath();
+        ctx.ellipse(cx, topY - unit * 0.2, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(229, 223, 211, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Scroll-driven soft warm studio light sweep across dark canvas
+        ctx.save();
+        const sweepX = (p * 1.4 - 0.2) * w;
+        const sweepGrad = ctx.createLinearGradient(sweepX - w * 0.18, 0, sweepX + w * 0.18, h);
+        sweepGrad.addColorStop(0, 'rgba(229, 223, 211, 0)');
+        sweepGrad.addColorStop(0.5, 'rgba(229, 223, 211, 0.07)');
+        sweepGrad.addColorStop(1, 'rgba(229, 223, 211, 0)');
+        ctx.fillStyle = sweepGrad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      function resizeSeqCanvas() {
+        const rect = seqCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        seqCanvas.width = Math.max(320, Math.floor(rect.width * dpr));
+        seqCanvas.height = Math.max(200, Math.floor(rect.height * dpr));
+        seqCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderSequenceFrame(seqCurrentProgress);
+      }
+
+      const hasStudioSeqSlides = document.querySelectorAll('#sequenceStage .seq-slide').length > 0;
+
+      function renderSequenceFrame(progress) {
+        seqCurrentProgress = Math.max(0, Math.min(1, progress));
+        if (hasStudioSeqSlides || !seqVisible) return;
+        const rect = seqCanvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const idx = Math.min(seqIndices.length - 1, Math.round(seqCurrentProgress * (seqIndices.length - 1)));
+        const frameNum = seqIndices[idx];
+        seqReadout.textContent = `FRAME ${String(frameNum).padStart(3, '0')} / ${ASSETS.sequence.frameCount}`;
+
+        const img = seqFrames[idx];
+        if (seqHasRealFrames && img && img.complete && img.naturalWidth > 0) {
+          seqCtx.fillStyle = '#131210';
+          seqCtx.fillRect(0, 0, w, h);
+          const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+          const dw = img.naturalWidth * scale;
+          const dh = img.naturalHeight * scale;
+          seqCtx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        } else {
+          drawProceduralVessel(seqCtx, w, h, seqCurrentProgress);
+        }
+      }
+
+      // Progressive preloading of sequence frames
+      function preloadSequenceFrames(onFirstBatch) {
+        let settled = 0;
+        const initialBatch = Math.min(8, seqIndices.length);
+        const loadIdx = (i) => {
+          const im = new Image();
+          im.onload = () => {
+            seqFrames[i] = im;
+            seqHasRealFrames = true;
+            if (i === 0) renderSequenceFrame(seqCurrentProgress);
+            if (i < initialBatch && ++settled === initialBatch) onFirstBatch();
+          };
+          im.onerror = () => {
+            if (i < initialBatch && ++settled === initialBatch) onFirstBatch();
+          };
+          im.src = frameUrl(seqIndices[i]);
+        };
+        for (let i = 0; i < initialBatch; i++) loadIdx(i);
+        // Lazily stream remaining frames once page settles
+        setTimeout(() => {
+          if (!seqHasRealFrames) return;
+          for (let i = initialBatch; i < seqIndices.length; i++) loadIdx(i);
+        }, 500);
+      }
+
+      window.addEventListener('resize', resizeSeqCanvas);
+      resizeSeqCanvas();
+
+      /* =======================================================================
+         2. HERO INTRO TIMELINE (FIRED AFTER LOADER WIPES AWAY)
+         ======================================================================= */
+      function playHeroEntrance() {
+        const headline = document.getElementById('heroHeadline');
+        if (prefersReducedMotion) return;
+
+        let splitLines = [headline];
+        if (window.SplitText) {
+          const split = SplitText.create(headline, { type: 'lines', mask: 'lines' });
+          splitLines = split.lines;
+        }
+
+        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+        tl.fromTo(splitLines, { yPercent: 112 }, { yPercent: 0, duration: 1.15, stagger: 0.1 })
+          .fromTo('.hero-fade', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, '-=0.72')
+          .fromTo('#heroStage', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out' }, '-=0.92')
+          .fromTo('#heroStage .hero-layer .svg-art, #heroStage .hero-layer .real-asset', { scale: 1.22 }, { scale: 1.06, duration: 1.4, ease: 'expo.out' }, '<');
+      }
+
+      /* =======================================================================
+         1. INTRO LOADER (0-100 COUNTER + HERO/SEQ PRELOAD + CLIP-PATH WIPE)
+         ======================================================================= */
+      const loaderEl = document.getElementById('introLoader');
+      const loaderCountEl = document.getElementById('loaderCount');
+      const loaderBarEl = document.getElementById('loaderBar');
+      const loaderStatusEl = document.getElementById('loaderStatus');
+
+      function runIntroLoader() {
+        if (prefersReducedMotion) {
+          loaderEl.style.display = 'none';
+          return;
+        }
+
+        if (lenis) lenis.stop();
+        const proxy = { val: 0 };
+        let finished = false;
+
+        const finishLoader = () => {
+          if (finished) return;
+          finished = true;
+          loaderStatusEl.textContent = 'READY';
+          gsap.to(proxy, {
+            val: 100,
+            duration: 0.65,
+            ease: 'power3.out',
+            onUpdate: () => {
+              const n = Math.round(proxy.val);
+              loaderCountEl.textContent = String(n).padStart(2, '0');
+              loaderBarEl.style.transform = `scaleX(${n / 100})`;
+            },
+            onComplete: () => {
+              gsap.to(loaderEl, {
+                clipPath: 'inset(0% 0% 100% 0%)',
+                duration: 1.05,
+                ease: 'expo.out',
+                onStart: () => {
+                  if (lenis) lenis.start();
+                  playHeroEntrance();
+                },
+                onComplete: () => {
+                  loaderEl.style.display = 'none';
+                },
+              });
+            },
+          });
+        };
+
+        // Smooth initial ramp up to 78 while preloading hero & sequence
+        gsap.to(proxy, {
+          val: 78,
+          duration: 0.9,
+          ease: 'power3.out',
+          onUpdate: () => {
+            const n = Math.round(proxy.val);
+            loaderCountEl.textContent = String(n).padStart(2, '0');
+            loaderBarEl.style.transform = `scaleX(${n / 100})`;
+          },
+        });
+
+        const heroAssets = [ASSETS.hero.bg, ASSETS.gallery[0], ASSETS.gallery[1], ASSETS.gallery[2]];
+        let pending = heroAssets.length;
+        const tickDone = () => { if (--pending <= 0) finishLoader(); };
+
+        heroAssets.forEach((src) => {
+          const im = new Image();
+          im.onload = tickDone;
+          im.onerror = tickDone;
+          im.src = src;
+        });
+
+        // Hard safety cap so slow networks never stall entrance
+        setTimeout(finishLoader, 1300);
+      }
+
+      /* =======================================================================
+         ALL SCROLL & MICRO-INTERACTION ANIMATIONS (4 THROUGH 16)
+         ======================================================================= */
+      if (!prefersReducedMotion) {
+        const mm = gsap.matchMedia();
+
+        // 2. Hero Mouse-Reactive Depth Shift (Desktop only)
+        if (!isTouchDevice) {
+          const heroLayers = Array.from(document.querySelectorAll('#heroStage .hero-layer')).map((el) => ({
+            depth: Number(el.dataset.depth || 12),
+            xTo: gsap.quickTo(el, 'x', { duration: 0.85, ease: 'power3.out' }),
+            yTo: gsap.quickTo(el, 'y', { duration: 0.85, ease: 'power3.out' }),
+          }));
+          const heroStage = document.getElementById('heroStage');
+          heroStage.addEventListener('mousemove', (e) => {
+            const r = heroStage.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            heroLayers.forEach((l) => { l.xTo(nx * l.depth); l.yTo(ny * l.depth * 0.7); });
+          });
+          heroStage.addEventListener('mouseleave', () => {
+            heroLayers.forEach((l) => { l.xTo(0); l.yTo(0); });
+          });
+        }
+
+        // 2 & 4. Multi-Speed Parallax (Hero 3-Layer Plates + 8 Floating Cutouts)
+        mm.add('(min-width: 768px)', () => {
+          document.querySelectorAll('[data-speed]').forEach((el) => {
+            const speed = Number(el.dataset.speed || 0);
+            if (!speed) return;
+            gsap.to(el, {
+              yPercent: speed * -24,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el.closest('section') || el,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            });
+          });
+        });
+
+        // 4. Slow Idle Float Loops on 8 Cutouts (Paused when offscreen)
+        const cutoutTweens = [];
+        document.querySelectorAll('.cutout-prop').forEach((el, idx) => {
+          const tw = gsap.to(el, {
+            y: idx % 2 === 0 ? -14 : 14,
+            rotation: idx % 2 === 0 ? 5 : -5,
+            duration: 4.2 + (idx % 4) * 0.9,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            paused: true,
+          });
+          cutoutTweens.push({ el, tw });
+        });
+        const cutoutObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const match = cutoutTweens.find((c) => c.el === entry.target);
+            if (match) entry.isIntersecting ? match.tw.play() : match.tw.pause();
+          });
+        }, { threshold: 0.05 });
+        cutoutTweens.forEach((c) => cutoutObserver.observe(c.el));
+
+        // 5. Velocity-Reactive Marquee Ribbons (Alternating Direction + Skew, Offscreen Pause)
+        const marquees = Array.from(document.querySelectorAll('[data-marquee]')).map((band) => ({
+          band,
+          track: band.querySelector('.marquee-track'),
+          dir: Number(band.dataset.direction || 1),
+          x: 0,
+          visible: false,
+        }));
+        const marqueeObs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            const m = marquees.find((item) => item.band === e.target);
+            if (m) m.visible = e.isIntersecting;
+          });
+        }, { threshold: 0.01 });
+        marquees.forEach((m) => marqueeObs.observe(m.band));
+
+        // 6. Rotating Circular-Text SVG Badge (Accelerates with scroll velocity, Offscreen Pause)
+        const badgeRing = document.getElementById('circularBadgeRing');
+        let badgeAngle = 0;
+        let badgeVisible = true;
+        new IntersectionObserver((entries) => {
+          badgeVisible = entries[0]?.isIntersecting ?? false;
+        }).observe(document.getElementById('circularBadge'));
+
+        gsap.ticker.add((_, dtMs) => {
+          const dt = Math.min(dtMs / 1000, 0.05);
+          const clampedVel = gsap.utils.clamp(-35, 35, scrollVelocity);
+
+          // Drive visible marquees
+          marquees.forEach((m) => {
+            if (!m.visible) return;
+            const half = m.track.scrollWidth / 2;
+            if (half <= 0) return;
+            m.x += (52 + Math.abs(clampedVel) * 9) * m.dir * dt;
+            if (m.x >= half) m.x -= half;
+            if (m.x < 0) m.x += half;
+            const skew = gsap.utils.clamp(-7, 7, clampedVel * 0.25 * m.dir);
+            m.track.style.transform = `translate3d(${-m.x.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+          });
+
+          // Drive circular SVG badge rotation
+          if (badgeVisible && badgeRing) {
+            badgeAngle = (badgeAngle + (24 + Math.abs(clampedVel) * 10) * dt) % 360;
+            badgeRing.style.transform = `rotate(${badgeAngle.toFixed(2)}deg)`;
+          }
+        });
+
+        // 3. Pinned Scrubbed Studio Showcase Sequence + Swapping Text Beats
+        const seqTitleEl = document.getElementById('sequenceTitleReadout');
+        const seqMeta = [
+          { title: '01 / ARCHITECTURE', sub: 'KKDL · POWERUN NZ' },
+          { title: '02 / AUTOMATION', sub: 'PB DEALS · PAK\'NSAVE · WOOLIES' },
+          { title: '03 / PRECISION', sub: 'APEX CHEMICAL · PHYSIO LOG' },
+        ];
+        const updateSeqHud = (progress) => {
+          const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+          if (seqTitleEl) seqTitleEl.textContent = seqMeta[idx].title;
+          if (seqReadout) seqReadout.textContent = seqMeta[idx].sub;
+        };
+
+        mm.add('(min-width: 1024px)', () => {
+          const beats = gsap.utils.toArray('.sequence-beat');
+          const slides = gsap.utils.toArray('.seq-slide');
+          const slideImgs = slides.map((s) => s.querySelector('img'));
+
+          gsap.set(beats, { opacity: 0, y: 32 });
+          gsap.set(beats[0], { opacity: 1, y: 0 });
+          gsap.set(slides, { clipPath: 'inset(100% 0% 0% 0%)' });
+          gsap.set(slides[0], { clipPath: 'inset(0% 0% 0% 0%)' });
+          slideImgs.forEach((im, idx) => gsap.set(im, { scale: idx === 0 ? 1 : 1.14 }));
+
+          const seqTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: '#sequencePin',
+              start: 'top top',
+              end: '+=180%',
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              onToggle: (self) => { seqVisible = self.isActive; },
+              onUpdate: (self) => updateSeqHud(self.progress),
+            },
+          });
+
+          seqTl.to(beats[0], { opacity: 0, y: -24, duration: 0.22, ease: 'power3.out' }, 0.26)
+            .to(slides[1], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.32, ease: 'expo.out' }, 0.28)
+            .to(slideImgs[1], { scale: 1, duration: 0.36, ease: 'expo.out' }, 0.28)
+            .to(beats[1], { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.34)
+            .to(beats[1], { opacity: 0, y: -24, duration: 0.22, ease: 'power3.out' }, 0.62)
+            .to(slides[2], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.32, ease: 'expo.out' }, 0.64)
+            .to(slideImgs[2], { scale: 1, duration: 0.36, ease: 'expo.out' }, 0.64)
+            .to(beats[2], { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.7)
+            .to({}, { duration: 0.14 });
+        });
+
+        mm.add('(max-width: 1023px)', () => {
+          const slides = gsap.utils.toArray('.seq-slide');
+          gsap.set(slides, { opacity: 0 });
+          gsap.set(slides[0], { opacity: 1 });
+          ScrollTrigger.create({
+            trigger: '#sequence',
+            start: 'top 70%',
+            end: 'bottom 30%',
+            scrub: 1,
+            onUpdate: (self) => {
+              const idx = self.progress < 0.34 ? 0 : self.progress < 0.68 ? 1 : 2;
+              slides.forEach((s, i) => { s.style.opacity = i === idx ? '1' : '0'; });
+              updateSeqHud(self.progress);
+            },
+          });
+        });
+
+        // 7. Pinned Practice Showcase (3 Chapters + Clip-Path Plate Wipes)
+        mm.add('(min-width: 1024px)', () => {
+          const chapters = gsap.utils.toArray('.practice-chapter');
+          const plates = gsap.utils.toArray('.practice-plate');
+          const plateMedia = plates.map((p) => p.querySelectorAll('svg.svg-art, img.real-asset'));
+          const counter = document.getElementById('practiceCounter');
+
+          gsap.set(chapters, { opacity: 0, y: 34 });
+          gsap.set(chapters[0], { opacity: 1, y: 0 });
+          gsap.set(plates, { clipPath: 'inset(100% 0% 0% 0%)' });
+          gsap.set(plates[0], { clipPath: 'inset(0% 0% 0% 0%)' });
+          plateMedia.forEach((nodes, idx) => gsap.set(nodes, { scale: idx === 0 ? 1 : 1.18 }));
+
+          const pt = gsap.timeline({
+            scrollTrigger: {
+              trigger: '#practicePin',
+              start: 'top top',
+              end: '+=160%',
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              onUpdate: (self) => {
+                const n = self.progress < 0.34 ? '01' : self.progress < 0.68 ? '02' : '03';
+                counter.textContent = `CHAPTER ${n} / 03`;
+              },
+            },
+          });
+
+          pt.to(chapters[0], { opacity: 0, y: -26, duration: 0.22, ease: 'power3.out' }, 0.25)
+            .to(chapters[1], { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.34)
+            .to(plates[1], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35, ease: 'expo.out' }, 0.3)
+            .to(plateMedia[1], { scale: 1, duration: 0.35, ease: 'expo.out' }, 0.3)
+            .to(chapters[1], { opacity: 0, y: -26, duration: 0.22, ease: 'power3.out' }, 0.62)
+            .to(chapters[2], { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' }, 0.7)
+            .to(plates[2], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35, ease: 'expo.out' }, 0.66)
+            .to(plateMedia[2], { scale: 1, duration: 0.35, ease: 'expo.out' }, 0.66)
+            .to({}, { duration: 0.12 });
+        });
+
+        // 9. Sticky Stacking Cards (Polo Studio — scale down & dim as next covers)
+        mm.add('(min-width: 1024px)', () => {
+          const cards = gsap.utils.toArray('.stack-card-wrap');
+          cards.forEach((card, i) => {
+            if (i === cards.length - 1) return;
+            gsap.to(card, {
+              scale: 0.94,
+              opacity: 0.54,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: cards[i + 1],
+                start: 'top 84%',
+                end: 'top 18%',
+                scrub: 1,
+              },
+            });
+          });
+        });
+
+        // 8. Pinned Horizontal Gallery with Inner Image Parallax (Stacked on Mobile)
+        mm.add('(min-width: 1024px)', () => {
+          const track = document.getElementById('galleryTrack');
+          const getDist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+
+          const hTween = gsap.to(track, {
+            x: () => -getDist(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#galleryPin',
+              start: 'top top',
+              end: () => `+=${getDist() + 260}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          gsap.utils.toArray('.gallery-parallax-img').forEach((img) => {
+            gsap.fromTo(img, { xPercent: -7 }, {
+              xPercent: 7,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img.closest('.gallery-card'),
+                containerAnimation: hTween,
+                start: 'left right',
+                end: 'right left',
+                scrub: true,
+              },
+            });
+          });
+        });
+
+        // 10. Section Background/Text Theme Transitions (Header + Document Token Sync)
+        const siteHeader = document.getElementById('siteHeader');
+        const applyTheme = (isDark) => {
+          siteHeader.classList.toggle('is-dark', isDark);
+          const root = document.documentElement.style;
+          root.setProperty('--page-bg', isDark ? 'var(--bg-dark)' : 'var(--bg-light)');
+          root.setProperty('--page-fg', isDark ? 'var(--text-on-dark)' : 'var(--text-on-light)');
+          root.setProperty('--page-muted', isDark ? 'var(--muted-on-dark)' : 'var(--muted-on-light)');
+          root.setProperty('--page-line', isDark ? 'var(--line-on-dark)' : 'var(--line-on-light)');
+        };
+        gsap.utils.toArray('section[data-theme], footer[data-theme]').forEach((sec) => {
+          const isDark = sec.dataset.theme === 'dark';
+          ScrollTrigger.create({
+            trigger: sec,
+            start: 'top 52%',
+            end: 'bottom 48%',
+            onEnter: () => applyTheme(isDark),
+            onEnterBack: () => applyTheme(isDark),
+          });
+        });
+
+        // 11. SVG Line-Drawing on Scroll (DrawSVGPlugin)
+        if (window.DrawSVGPlugin) {
+          gsap.utils.toArray('.draw-line line, .draw-line path').forEach((shape) => {
+            gsap.fromTo(shape, { drawSVG: '0%' }, {
+              drawSVG: '100%',
+              duration: 1.05,
+              ease: 'expo.out',
+              scrollTrigger: { trigger: shape.closest('svg'), start: 'top 88%', once: true },
+            });
+          });
+        }
+
+        // 16. Scroll-Triggered SplitText Headings, Clip-Path Images & Cards
+        gsap.utils.toArray('.split-heading').forEach((heading) => {
+          const target = window.SplitText
+            ? SplitText.create(heading, { type: 'lines', mask: 'lines' }).lines
+            : heading;
+          gsap.fromTo(target, { yPercent: 108, opacity: window.SplitText ? 1 : 0 }, {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.05,
+            stagger: 0.08,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: heading, start: 'top 86%', once: true },
+          });
+        });
+
+        gsap.utils.toArray('.img-reveal-mask').forEach((mask) => {
+          const img = mask.querySelector('img');
+          gsap.fromTo(mask, { clipPath: 'inset(14% 0% 0% 0%)' }, {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.15,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: mask, start: 'top 86%', once: true },
+          });
+          if (img) {
+            gsap.fromTo(img, { scale: 1.25 }, {
+              scale: 1,
+              duration: 1.25,
+              ease: 'expo.out',
+              scrollTrigger: { trigger: mask, start: 'top 86%', once: true },
+            });
+          }
+        });
+
+        gsap.utils.toArray('.reveal-card').forEach((card) => {
+          gsap.fromTo(card, { y: 30, opacity: 0 }, {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+          });
+        });
+
+        // 12. Scrubbed Word-by-Word Manifesto Illumination
+        const manifestoEl = document.getElementById('manifestoQuote');
+        if (manifestoEl && window.SplitText) {
+          const mSplit = SplitText.create(manifestoEl, { type: 'words' });
+          gsap.fromTo(mSplit.words, { opacity: 0.16, y: 6 }, {
+            opacity: 1,
+            y: 0,
+            stagger: 0.05,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: manifestoEl, start: 'top 82%', end: 'bottom 44%', scrub: 1 },
+          });
+        }
+
+        // 12. Odometer Rolling Counters (Vertical 0-9 Digit Wheels)
+        document.querySelectorAll('[data-odometer]').forEach((el) => {
+          const raw = el.dataset.odometer;
+          el.innerHTML = '';
+          const strips = [];
+
+          for (const ch of raw) {
+            if (/\d/.test(ch)) {
+              const targetDigit = Number(ch);
+              const win = document.createElement('span');
+              win.className = 'odo-digit-window';
+              const strip = document.createElement('span');
+              strip.className = 'odo-digit-strip';
+              for (let d = 0; d <= 9; d++) {
+                const s = document.createElement('span');
+                s.textContent = String(d);
+                strip.appendChild(s);
+              }
+              win.appendChild(strip);
+              el.appendChild(win);
+              strips.push({ strip, targetDigit });
+            } else {
+              const sym = document.createElement('span');
+              sym.textContent = ch;
+              el.appendChild(sym);
+            }
+          }
+
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              strips.forEach(({ strip, targetDigit }, idx) => {
+                gsap.fromTo(strip, { yPercent: 0 }, {
+                  yPercent: -targetDigit * 10,
+                  duration: 1.15 + idx * 0.1,
+                  ease: 'expo.out',
+                });
+              });
+            },
+          });
+        });
+
+        // 12. Text Scramble on Small Labels
+        const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+        document.querySelectorAll('.scramble-label').forEach((el) => {
+          const finalTxt = el.dataset.scramble || el.textContent;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 90%',
+            once: true,
+            onEnter: () => {
+              const proxy = { p: 0 };
+              gsap.to(proxy, {
+                p: 1,
+                duration: 0.9,
+                ease: 'power3.out',
+                onUpdate: () => {
+                  const locked = Math.floor(proxy.p * finalTxt.length);
+                  el.textContent = finalTxt.split('').map((c, i) => {
+                    if (c === ' ' || i < locked) return c;
+                    return SCRAMBLE_CHARS[(i + Math.floor(proxy.p * 30)) % SCRAMBLE_CHARS.length];
+                  }).join('');
+                },
+                onComplete: () => { el.textContent = finalTxt; },
+              });
+            },
+          });
+        });
+
+        // 13. Delegated Custom Cursor + Magnetic Buttons + Browser Hover Preview (Desktop fine-pointer only)
+        if (!isTouchDevice) {
+          const dot = document.getElementById('cursorDot');
+          const ring = document.getElementById('cursorRing');
+          const label = document.getElementById('cursorLabel');
+          const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' });
+          const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' });
+          const ringX = gsap.quickTo(ring, 'x', { duration: 0.38, ease: 'power3.out' });
+          const ringY = gsap.quickTo(ring, 'y', { duration: 0.38, ease: 'power3.out' });
+
+          const INTERACTIVE_SEL = 'a, button, .stack-media, .gallery-card, .lab-row, .hover-distort-frame';
+          let cursorActivated = false;
+          let cursorDisabled = false;
+          let lastX = -999;
+          let lastY = -999;
+          let lastScrollEval = 0;
+
+          function resetCursorState(hideCursor) {
+            ring.classList.remove('is-hover', 'is-labeled');
+            dot.classList.remove('is-hover', 'is-labeled');
+            label.textContent = '';
+            if (hideCursor) {
+              gsap.to([dot, ring], { opacity: 0, duration: 0.22, overwrite: 'auto' });
+            }
+          }
+
+          function evaluateCursorUnderElement(el) {
+            if (cursorDisabled || !cursorActivated) return;
+            if (!el || !(el instanceof Element)) {
+              resetCursorState(false);
+              return;
+            }
+            const labelTarget = CONFIG.cursorLabels ? el.closest('[data-cursor]') : null;
+            if (labelTarget && labelTarget.dataset.cursor) {
+              label.textContent = labelTarget.dataset.cursor;
+              ring.classList.remove('is-hover');
+              dot.classList.remove('is-hover');
+              ring.classList.add('is-labeled');
+              dot.classList.add('is-labeled');
+              return;
+            }
+            const interactiveTarget = el.closest(INTERACTIVE_SEL);
+            ring.classList.remove('is-labeled');
+            dot.classList.remove('is-labeled');
+            label.textContent = '';
+            ring.classList.toggle('is-hover', Boolean(interactiveTarget));
+            dot.classList.toggle('is-hover', Boolean(interactiveTarget));
+          }
+
+          // Re-check element under stationary mouse on every Lenis/native scroll (throttled)
+          onScrollCursorCheck = () => {
+            if (!cursorActivated || cursorDisabled || lastX < 0 || lastY < 0) return;
+            const now = performance.now();
+            if (now - lastScrollEval < 60) return;
+            lastScrollEval = now;
+            evaluateCursorUnderElement(document.elementFromPoint(lastX, lastY));
+          };
+
+          window.addEventListener('mousemove', (e) => {
+            if (cursorDisabled) return;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (!cursorActivated) {
+              cursorActivated = true;
+              dot.classList.add('is-visible');
+              ring.classList.add('is-visible');
+              gsap.set([dot, ring], { x: lastX, y: lastY });
+            }
+            gsap.to([dot, ring], { opacity: 1, duration: 0.25, overwrite: 'auto' });
+            dotX(lastX); dotY(lastY);
+            ringX(lastX); ringY(lastY);
+          }, { passive: true });
+
+          // Delegated pointerover / pointerout with closest()
+          document.addEventListener('pointerover', (e) => {
+            if (e.pointerType === 'touch') return;
+            evaluateCursorUnderElement(e.target);
+          }, { passive: true });
+
+          document.addEventListener('pointerout', (e) => {
+            if (e.pointerType === 'touch') return;
+            evaluateCursorUnderElement(e.relatedTarget);
+          }, { passive: true });
+
+          // Clean resets on leave, window blur, or touch input on hybrid devices
+          document.addEventListener('pointerleave', () => resetCursorState(true));
+          document.documentElement.addEventListener('mouseleave', () => resetCursorState(true));
+          window.addEventListener('blur', () => resetCursorState(true));
+          window.addEventListener('touchstart', () => {
+            cursorDisabled = true;
+            resetCursorState(true);
+            dot.style.display = 'none';
+            ring.style.display = 'none';
+          }, { once: true, passive: true });
+
+          // Magnetic buttons
+          document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+            const bx = gsap.quickTo(btn, 'x', { duration: 0.6, ease: 'power3.out' });
+            const by = gsap.quickTo(btn, 'y', { duration: 0.6, ease: 'power3.out' });
+            btn.addEventListener('mousemove', (e) => {
+              const r = btn.getBoundingClientRect();
+              bx((e.clientX - (r.left + r.width / 2)) * 0.25);
+              by((e.clientY - (r.top + r.height / 2)) * 0.25);
+            });
+            btn.addEventListener('mouseleave', () => { bx(0); by(0); });
+          });
+
+          // Cursor-following browser preview on Polobagg list rows (uses real screenshot or styled brand mock)
+          const floater = document.getElementById('hoverPreview');
+          const floaterImg = document.getElementById('hoverPreviewImg');
+          const floaterUrl = document.getElementById('hoverPreviewUrl');
+          const floaterMock = document.getElementById('hoverPreviewMock');
+          const floaterTitle = document.getElementById('hoverPreviewTitle');
+          const floaterSub = document.getElementById('hoverPreviewSub');
+          const fx = gsap.quickTo(floater, 'x', { duration: 0.45, ease: 'power3.out' });
+          const fy = gsap.quickTo(floater, 'y', { duration: 0.45, ease: 'power3.out' });
+          let activePreviewToken = 0;
+
+          document.querySelectorAll('.lab-row[data-preview]').forEach((row) => {
+            row.addEventListener('mouseenter', () => {
+              const token = ++activePreviewToken;
+              const key = row.dataset.preview;
+              const src = resolveAsset(key);
+              floaterUrl.textContent = row.dataset.previewUrl || 'polobagg.xyz';
+              floaterTitle.textContent = row.dataset.previewTitle || '';
+              floaterSub.textContent = row.dataset.previewSub || '';
+              floaterMock.style.setProperty('--mock-accent', row.dataset.previewAccent || '#D95A36');
+              floaterMock.style.setProperty('--mock-bg', row.dataset.previewBg || '#141311');
+
+              if (src) {
+                floaterImg.src = src;
+                floaterImg.classList.add('is-loaded');
+                probeAsset(key, src).then((ok) => {
+                  if (token !== activePreviewToken) return;
+                  if (!ok) floaterImg.classList.remove('is-loaded');
+                });
+              } else {
+                floaterImg.classList.remove('is-loaded');
+              }
+              gsap.to(floater, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 0.55, ease: 'expo.out', overwrite: true });
+            });
+            row.addEventListener('mousemove', (e) => {
+              fx(e.clientX + 175);
+              fy(e.clientY);
+            });
+            row.addEventListener('mouseleave', () => {
+              ++activePreviewToken;
+              gsap.to(floater, { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0, duration: 0.4, ease: 'power3.out', overwrite: true });
+            });
+          });
+
+          // 14. Displacement Filter Pulse on Image Hover
+          const dispMapEl = document.getElementById('displacement-femap');
+          document.querySelectorAll('.hover-distort-frame').forEach((frame) => {
+            frame.addEventListener('mouseenter', () => {
+              if (!displacementReady || !dispMapEl) return;
+              frame.classList.add('is-displaced');
+              const p = { s: 0 };
+              gsap.to(p, {
+                s: 22,
+                duration: 0.35,
+                ease: 'power3.out',
+                onUpdate: () => dispMapEl.setAttribute('scale', p.s.toFixed(1)),
+                onComplete: () => {
+                  gsap.to(p, {
+                    s: 0,
+                    duration: 0.55,
+                    ease: 'expo.out',
+                    onUpdate: () => dispMapEl.setAttribute('scale', p.s.toFixed(1)),
+                    onComplete: () => frame.classList.remove('is-displaced'),
+                  });
+                },
+              });
+            });
+          });
+        }
+      }
+
+      // Refresh ScrollTrigger after fonts & window assets load
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+      }
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+
+      // Launch Preloader -> Hero Sequence
+      runIntroLoader();
+    })();
+  </script>
+</body>
 </html>

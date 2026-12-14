@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-italic: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-light: #f3efe7;
+  --surface-light: #eae4d9;
+  --surface-light-elevated: #fbf9f5;
+  --ink-on-light: #121210;
+  --muted-on-light: #57534e;
+  --line-on-light: rgba(18, 18, 16, 0.12);
+
+  --bg-dark: #11110f;
+  --surface-dark: #1a1916;
+  --ink-on-dark: #f3efe7;
+  --muted-on-dark: #a8a29e;
+  --line-on-dark: rgba(243, 239, 231, 0.13);
+
+  --accent-terracotta: #d94b26;
+  --accent-terracotta-hover: #bf3e1c;
+  --accent-sage: #2d7a62;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-light);
+    color: var(--ink-on-light);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-light);
+    color: var(--ink-on-light);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-editorial-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+}
+
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Consistent studio spacing scale using clamp() — tight and intentional */
+.section-pad {
+  padding-block: clamp(4.25rem, 8vw, 7.5rem);
+}
+
+/* Tactile editorial buttons — sharp geometry, slot-flip text, zero AI neon */
+.btn-studio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-dark {
+  background-color: var(--ink-on-light);
+  color: var(--bg-light);
+  border: 1px solid var(--ink-on-light);
+}
+
+.btn-dark:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #fbf9f5;
+}
+
+.btn-light {
+  background-color: var(--bg-light);
+  color: var(--ink-on-light);
+  border: 1px solid var(--bg-light);
+}
+
+.btn-light:hover {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #fbf9f5;
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--ink-on-light);
+  border: 1px solid rgba(18, 18, 16, 0.28);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--ink-on-light);
+  color: var(--bg-light);
+  border-color: var(--ink-on-light);
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(243, 239, 231, 0.28);
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--ink-on-dark);
+  color: var(--bg-dark);
+  border-color: var(--ink-on-dark);
+}
+
+/* Slot-flip text micro-interaction */
+.slot-wrap {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.slot-primary,
+.slot-clone {
+  display: block;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slot-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+}
+
+.btn-studio:hover .slot-primary,
+.btn-studio:focus-visible .slot-primary,
+.group:hover .slot-primary,
+.group:focus-visible .slot-primary {
+  transform: translateY(-100%);
+}
+
+.btn-studio:hover .slot-clone,
+.btn-studio:focus-visible .slot-clone,
+.group:hover .slot-clone,
+.group:focus-visible .slot-clone {
+  transform: translateY(-100%);
+}
+
+/* Hairline editorial underline link */
+.link-sweep {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 2px;
+}
+
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-sweep:hover::after,
+.link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Smooth hover zoom on editorial photography frames */
+.editorial-media img {
+  transition: transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-media:hover img {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-primary,
+  .slot-clone,
+  .link-sweep::after,
+  .editorial-media img {
+    transition: none !important;
+  }
+}
